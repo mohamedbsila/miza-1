@@ -1,0 +1,631 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Our Features | MIZA{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    /* Features Page Styles */
+    .features-hero {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        background-color: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    
+    .features-hero-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
+    
+    .features-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 2;
+    }
+    
+    .features-hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        color: #fff;
+        padding: 0 20px;
+    }
+    
+    .features-hero-title {
+        font-size: 3rem;
+        font-weight: 500;
+        color: #000000;
+        margin-bottom: 1.5rem;
+        transition: color 0.3s ease;
+    }
+    
+    .features-hero-subtitle {
+        font-size: 1.5rem;
+        font-weight: 300;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .features-section {
+        padding: 80px 0;
+    }
+    
+    .features-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #000000;
+        margin-bottom: 2rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 2px;
+        background-color: #2B2F0E;
+        margin: 20px auto 0;
+    }
+    
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+    
+    .feature-card {
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .feature-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .feature-content {
+        padding: 30px;
+    }
+    
+    .feature-title {
+        font-size: 1.5rem;
+        font-weight: 500;
+        margin-bottom: 15px;
+        color: #000000;
+    }
+    
+    .feature-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+    
+    .feature-link {
+        display: inline-block;
+        color: #000000;
+        font-weight: 500;
+        text-decoration: none;
+        position: relative;
+    }
+    
+    .feature-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: #000000;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+    }
+    
+    .feature-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    
+    /* Highlight Feature Section */
+    .highlight-feature {
+        padding: 100px 0;
+        background-color: #f8f8f8;
+        margin: 80px 0;
+    }
+    
+    .highlight-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+    
+    .highlight-image {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .highlight-content {
+        padding: 20px;
+    }
+    
+    .highlight-title {
+        font-size: 2.5rem;
+        font-weight: 500;
+        margin-bottom: 20px;
+        color: #000000;
+    }
+    
+    .highlight-description {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+    
+    .highlight-button {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: #000000;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+        transition: all 0.3s ease;
+        border: 2px solid #000000;
+    }
+    
+    .highlight-button:hover {
+        background-color: transparent;
+        color: #000000;
+    }
+    
+    /* Testimonials Section */
+    .testimonials-section {
+        padding: 80px 0;
+    }
+    
+    .testimonials-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+    
+    .testimonial-card {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        position: relative;
+    }
+    
+    .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 4rem;
+        color: rgba(43, 47, 14, 0.1);
+        font-family: Georgia, serif;
+        line-height: 1;
+    }
+    
+    .testimonial-text {
+        font-style: italic;
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+        padding-left: 20px;
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+    }
+    
+    .author-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 15px;
+    }
+    
+    .author-info {
+        flex: 1;
+    }
+    
+    .author-name {
+        font-weight: 500;
+        color: #000000;
+        margin-bottom: 5px;
+    }
+    
+    .author-title {
+        font-size: 0.9rem;
+        color: #999;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+        padding: 80px 0;
+        background-color: #000000;
+        color: #fff;
+        text-align: center;
+    }
+    
+    .cta-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    .cta-title {
+        font-size: 2.5rem;
+        font-weight: 500;
+        margin-bottom: 20px;
+    }
+    
+    .cta-description {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+    
+    .cta-button {
+        display: inline-block;
+        padding: 15px 40px;
+        background-color: #fff;
+        color: #000000;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 2px solid #fff;
+    }
+    
+    .cta-button:hover {
+        background-color: transparent;
+        color: #fff;
+    }
+    
+    /* Dark Mode Styles */
+    body.dark-mode .features-section,
+    body.dark-mode .testimonials-section {
+        background-color: #1a1a1a;
+    }
+    
+    body.dark-mode .highlight-feature {
+        background-color: #222;
+    }
+    
+    body.dark-mode .section-title,
+    body.dark-mode .feature-title,
+    body.dark-mode .highlight-title,
+    body.dark-mode .author-name {
+        color: #fff;
+    }
+    
+    body.dark-mode .section-title::after {
+        background-color: #fff;
+    }
+    
+    body.dark-mode .feature-card,
+    body.dark-mode .testimonial-card {
+        background-color: #2a2a2a;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    body.dark-mode .feature-description,
+    body.dark-mode .highlight-description,
+    body.dark-mode .testimonial-text {
+        color: #bbb;
+    }
+    
+    body.dark-mode .feature-link {
+        color: #fff;
+    }
+    
+    body.dark-mode .feature-link::after {
+        background-color: #fff;
+    }
+    
+    body.dark-mode .highlight-button {
+        background-color: #fff;
+        color: #1a1a1a;
+        border-color: #fff;
+    }
+    
+    body.dark-mode .highlight-button:hover {
+        background-color: transparent;
+        color: #fff;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+        .features-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .highlight-container {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        
+        .highlight-image {
+            max-height: 400px;
+            width: 100%;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .features-hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .features-hero-subtitle {
+            font-size: 1.2rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+        
+        .testimonials-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+        }
+        
+        .cta-description {
+            font-size: 1rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .features-hero {
+            min-height: 300px;
+        }
+        
+        .features-hero-title {
+            font-size: 2rem;
+        }
+        
+        .highlight-title {
+            font-size: 2rem;
+        }
+    }
+    
+    /* Dark mode support for changed colors */
+    body.dark-mode .hero-title,
+    body.dark-mode .section-title,
+    body.dark-mode .section-subtitle,
+    body.dark-mode .section-heading,
+    body.dark-mode .feature-link,
+    body.dark-mode .highlight-button:hover,
+    body.dark-mode .author-name {
+        color: #ffffff;
+    }
+    
+    body.dark-mode .feature-link::after {
+        background-color: #ffffff;
+    }
+    
+    body.dark-mode .highlight-button:hover {
+        border-color: #ffffff;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+    <!-- Hero Section -->
+    <section class="features-hero">
+        <img src="{{ asset('assets/img/f090c99e-74de-4204-830f-00d0bce93655.jpeg') }}" alt="Features Hero" class="features-hero-image">
+        <div class="features-hero-overlay"></div>
+        <div class="features-hero-content">
+            <h1 class="features-hero-title">Our Features</h1>
+            <p class="features-hero-subtitle">What makes us special and sets us apart from the competition</p>
+        </div>
+    </section>
+
+    <!-- Main Features Section -->
+    <section class="features-section">
+        <div class="features-container">
+            <h2 class="section-title">What Makes Us Special</h2>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <img src="{{ asset('assets/img/f090c99e-74de-4204-830f-00d0bce93655.jpeg') }}" alt="Premium Quality" class="feature-image">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Premium Quality</h3>
+                        <p class="feature-description">We use only the finest materials and craftsmanship to ensure our products meet the highest standards of quality and durability.</p>
+                        <a href="{{ path('app_products') }}" class="feature-link">View Products</a>
+                    </div>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <img src="{{ asset('assets/img/6cd0a12b-65be-4113-8839-287b8d6d65f2.jpeg') }}" alt="Innovative Design" class="feature-image">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Innovative Design</h3>
+                        <p class="feature-description">Our team of designers constantly pushes boundaries to create unique, stylish, and functional products that stand out from the crowd.</p>
+                        <a href="{{ path('app_gallery_residential') }}" class="feature-link">View Gallery</a>
+                    </div>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <img src="{{ asset('assets/img/f3a9cbfe-81b9-47bc-9d4c-a5a1e14711bb.jpeg') }}" alt="Sustainable Practices" class="feature-image">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Sustainable Practices</h3>
+                        <p class="feature-description">We're committed to reducing our environmental impact through sustainable sourcing, eco-friendly manufacturing, and recyclable packaging.</p>
+                        <a href="{{ path('app_home') }}" class="feature-link">Learn About Sustainability</a>
+                    </div>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <img src="{{ asset('assets/images/464949950_2012981075804365_7766533349930169955_n.jpeg') }}" alt="Exceptional Service" class="feature-image">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Exceptional Service</h3>
+                        <p class="feature-description">Our dedicated customer support team is always ready to assist you with any questions or concerns, ensuring a seamless shopping experience.</p>
+                        <a href="{{ path('app_contact') }}" class="feature-link">Contact Us</a>
+                    </div>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <img src="{{ asset('assets/images/358085033_18357956092068163_3663360004667289741_n.jpg') }}" alt="Global Shipping" class="feature-image">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Global Shipping</h3>
+                        <p class="feature-description">We deliver our products worldwide, with fast and reliable shipping options to ensure you receive your order promptly, no matter where you are.</p>
+                        <a href="{{ path('app_products') }}" class="feature-link">Shop Now</a>
+                    </div>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <img src="{{ asset('assets/img/f090c99e-74de-4204-830f-00d0bce93655.jpeg') }}" alt="Exclusive Collections" class="feature-image">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Exclusive Collections</h3>
+                        <p class="feature-description">Discover our limited-edition collections and collaborations with renowned designers, offering unique pieces you won't find anywhere else.</p>
+                        <a href="{{ path('app_products') }}" class="feature-link">View Collections</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Feature Section -->
+    <section class="highlight-feature">
+        <div class="highlight-container">
+            <img src="{{ asset('assets/img/6cd0a12b-65be-4113-8839-287b8d6d65f2.jpeg') }}" alt="Highlight Feature" class="highlight-image">
+            <div class="highlight-content">
+                <h2 class="highlight-title">Premium Materials & Craftsmanship</h2>
+                <p class="highlight-description">At MIZA, we believe that true luxury lies in the details. That's why we meticulously select the finest materials from around the world and partner with skilled artisans who bring decades of expertise to every piece they create.</p>
+                <p class="highlight-description">Our commitment to quality extends beyond aesthetics. Each product undergoes rigorous testing to ensure durability and performance that exceeds industry standards, resulting in pieces that not only look beautiful but are built to last for generations.</p>
+                <a href="{{ path('app_products') }}" class="highlight-button">DISCOVER OUR PRODUCTS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The quality of MIZA products is unmatched. I've purchased several items over the years, and each one has exceeded my expectations in terms of design, craftsmanship, and durability.</p>
+                    <div class="testimonial-author">
+                        <img src="{{ asset('assets/images/placeholder.jpg') }}" alt="Sarah Johnson" class="author-image">
+                        <div class="author-info">
+                            <h4 class="author-name">Sarah Johnson</h4>
+                            <p class="author-title">Interior Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">What sets MIZA apart is their attention to detail. From the packaging to the product itself, everything feels premium and well-considered. It's refreshing to find a brand that truly cares about the customer experience.</p>
+                    <div class="testimonial-author">
+                        <img src="{{ asset('assets/images/placeholder.jpg') }}" alt="Michael Chen" class="author-image">
+                        <div class="author-info">
+                            <h4 class="author-name">Michael Chen</h4>
+                            <p class="author-title">Architect</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">I appreciate MIZA's commitment to sustainability. It's important to me that the products I bring into my home are not only beautiful but also responsibly made. MIZA delivers on both fronts.</p>
+                    <div class="testimonial-author">
+                        <img src="{{ asset('assets/images/placeholder.jpg') }}" alt="Emma Rodriguez" class="author-image">
+                        <div class="author-info">
+                            <h4 class="author-name">Emma Rodriguez</h4>
+                            <p class="author-title">Environmental Consultant</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The customer service at MIZA is exceptional. When I had an issue with my order, their team went above and beyond to resolve it quickly. That kind of service is rare these days and keeps me coming back.</p>
+                    <div class="testimonial-author">
+                        <img src="{{ asset('assets/images/placeholder.jpg') }}" alt="David Thompson" class="author-image">
+                        <div class="author-info">
+                            <h4 class="author-name">David Thompson</h4>
+                            <p class="author-title">Business Executive</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2 class="cta-title">Experience the MIZA Difference</h2>
+            <p class="cta-description">Join thousands of satisfied customers who have discovered the perfect blend of style, quality, and innovation that defines MIZA.</p>
+            <a href="{{ path('app_products') }}" class="cta-button">SHOP NOW</a>
+        </div>
+    </section>
+{% endblock %}

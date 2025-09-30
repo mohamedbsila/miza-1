@@ -1,0 +1,27 @@
+# Redirect all requests to public folder
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default character set
+AddDefaultCharset UTF-8
+
+# PHP settings
+<IfModule mod_php8.c>
+    # Session timeout
+    php_value session.cookie_lifetime 86400
+    php_value session.gc_maxlifetime 86400
+    
+    # Increase max upload size
+    php_value upload_max_filesize 32M
+    php_value post_max_size 32M
+    php_value memory_limit 256M
+    
+    # Disable error display in production
+    php_flag display_errors off
+    php_flag display_startup_errors off
+</IfModule> 

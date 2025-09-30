@@ -1,0 +1,515 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact Us | MIZA{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    /* Contact Page Styles */
+    .contact-hero {
+        position: relative;
+        height: 40vh;
+        min-height: 300px;
+        background-color: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    
+    .contact-hero-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
+    
+    .contact-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 2;
+    }
+    
+    .contact-hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        color: #fff;
+        padding: 0 20px;
+    }
+    
+    .contact-hero-title {
+        font-size: 3rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-hero-subtitle {
+        font-size: 1.2rem;
+        font-weight: 300;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .contact-section {
+        padding: 80px 0;
+    }
+    
+    .contact-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+    }
+    
+    .contact-form-container {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 40px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .contact-form-title {
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 30px;
+        color: #000000;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #000000;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #000000;
+        outline: none;
+    }
+    
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+    
+    .submit-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: #000000;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+        background-color: #333;
+        transform: translateY(-2px);
+    }
+    
+    .contact-info {
+        padding: 40px;
+    }
+    
+    .contact-info-title {
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 30px;
+        color: #000000;
+    }
+    
+    .contact-info-item {
+        margin-bottom: 25px;
+    }
+    
+    .contact-info-item h3 {
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 10px;
+        color: #000000;
+    }
+    
+    .contact-info-item p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 5px;
+    }
+    
+    .contact-info-item a {
+        color: #000000;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    
+    .contact-info-item a:hover {
+        color: #666;
+    }
+    
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: #f8f8f8;
+        border-radius: 50%;
+        color: #000000;
+        transition: all 0.3s ease;
+    }
+    
+    .social-link:hover {
+        background-color: #000000;
+        color: #fff;
+        transform: translateY(-3px);
+    }
+    
+    .map-section {
+        padding: 0 0 80px;
+    }
+    
+    .map-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    .map-title {
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 30px;
+        text-align: center;
+        color: #000000;
+    }
+    
+    .map-frame {
+        width: 100%;
+        height: 450px;
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Flash messages */
+    .flash-message {
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        font-weight: 500;
+    }
+    
+    .flash-success {
+        background-color: rgba(40, 167, 69, 0.1);
+        border: 1px solid rgba(40, 167, 69, 0.2);
+        color: #28a745;
+    }
+    
+    .flash-error {
+        background-color: rgba(220, 53, 69, 0.1);
+        border: 1px solid rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+    }
+    
+    .flash-info {
+        background-color: rgba(23, 162, 184, 0.1);
+        border: 1px solid rgba(23, 162, 184, 0.2);
+        color: #17a2b8;
+    }
+    
+    .form-error {
+        color: #dc3545;
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+    
+    /* Dark Mode Styles */
+    body.dark-mode .contact-section,
+    body.dark-mode .map-section {
+        background-color: #1a1a1a;
+    }
+    
+    body.dark-mode .contact-form-container,
+    body.dark-mode .contact-info {
+        background-color: #2a2a2a;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    body.dark-mode .contact-form-title,
+    body.dark-mode .contact-info-title,
+    body.dark-mode .form-label,
+    body.dark-mode .contact-info-item h3,
+    body.dark-mode .map-title {
+        color: #fff;
+    }
+    
+    body.dark-mode .form-control {
+        background-color: #333;
+        border-color: #444;
+        color: #fff;
+    }
+    
+    body.dark-mode .form-control:focus {
+        border-color: #fff;
+    }
+    
+    body.dark-mode .contact-info-item p {
+        color: #bbb;
+    }
+    
+    body.dark-mode .contact-info-item a {
+        color: #fff;
+    }
+    
+    body.dark-mode .contact-info-item a:hover {
+        color: #ccc;
+    }
+    
+    body.dark-mode .social-link {
+        background-color: #333;
+        color: #fff;
+    }
+    
+    body.dark-mode .social-link:hover {
+        background-color: #fff;
+        color: #1a1a1a;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        
+        .contact-hero-title {
+            font-size: 2.5rem;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .contact-section,
+        .map-section {
+            padding: 60px 0;
+        }
+        
+        .contact-form-container,
+        .contact-info {
+            padding: 30px;
+        }
+        
+        .contact-hero-title {
+            font-size: 2rem;
+        }
+        
+        .contact-hero-subtitle {
+            font-size: 1rem;
+        }
+        
+        .map-frame {
+            height: 350px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .contact-section {
+            padding: 40px 0;
+        }
+        
+        .contact-form-container,
+        .contact-info {
+            padding: 20px;
+        }
+        
+        .contact-hero {
+            min-height: 250px;
+        }
+        
+        .contact-hero-title {
+            font-size: 1.8rem;
+        }
+        
+        .map-frame {
+            height: 300px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <img src="{{ asset('assets/img/f090c99e-74de-4204-830f-00d0bce93655.jpeg') }}" alt="Contact Us" class="contact-hero-image">
+        <div class="contact-hero-overlay"></div>
+        <div class="contact-hero-content">
+            <h1 class="contact-hero-title">Contact Us</h1>
+            <p class="contact-hero-subtitle">We'd love to hear from you. Get in touch with our team.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <h2 class="contact-form-title">Send Us a Message</h2>
+                
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="flash-message flash-{{ label }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                
+                {{ form_start(form, {'attr': {'id': 'contactForm'}}) }}
+                    <div class="form-group">
+                        {{ form_label(form.name) }}
+                        {{ form_widget(form.name) }}
+                        {{ form_errors(form.name, {'attr': {'class': 'form-error'}}) }}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form_label(form.email) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email, {'attr': {'class': 'form-error'}}) }}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form_label(form.subject) }}
+                        {{ form_widget(form.subject) }}
+                        {{ form_errors(form.subject, {'attr': {'class': 'form-error'}}) }}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form_label(form.message) }}
+                        {{ form_widget(form.message) }}
+                        {{ form_errors(form.message, {'attr': {'class': 'form-error'}}) }}
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                {{ form_end(form) }}
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2 class="contact-info-title">Contact Information</h2>
+                
+                <div class="contact-info-item">
+                    <h3>Address</h3>
+                    <p>location location</p>
+                    <p>location location</p>
+                    <p>location location</p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <h3>Phone</h3>
+                    <p><a href="tel:0000000000">0000000000</a></p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <h3>Email</h3>
+                    <p><a href="mailto:info@miza.com">info@miza.com</a></p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <h3>Business Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                    <p>Saturday: 10:00 AM - 4:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
+                
+                <div class="contact-info-item">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://linkedin.com" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <h2 class="map-title">Find Us</h2>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2602.7324496872634!2d-123.09975532356748!3d49.28482977139253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5486717e00a427ad%3A0x5cea8d5e1ac1efc0!2s495%20Railway%20St%2C%20Vancouver%2C%20BC%20V6A%201A7%2C%20Canada!5e0!3m2!1sen!2sus!4v1716389128189!5m2!1sen!2sus" 
+                class="map-frame" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check for flash messages and display them as alerts if needed
+        const flashMessages = document.querySelectorAll('.flash-message');
+        if (flashMessages.length === 0) {
+            // No flash messages found, which means this is not a redirect after form submission
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    const submitBtn = document.querySelector('.submit-btn');
+                    
+                    if (submitBtn) {
+                        // Change button text and disable it
+                        submitBtn.textContent = 'Sending...';
+                        submitBtn.disabled = true;
+                    }
+                    
+                    // Let the form submit normally - no need to prevent default
+                    // The controller will handle the submission and redirect
+                });
+            }
+        }
+    });
+</script>
+{% endblock %}

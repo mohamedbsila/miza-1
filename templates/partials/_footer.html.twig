@@ -1,0 +1,285 @@
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-main">
+        <div class="footer-nav">
+            <div class="footer-menu">
+                <a href="{{ path('app_contact') }}">CONTACT</a>
+                <a href="{{ path('app_home_feature') }}">TECHNICAL</a>
+                <a href="{{ path('app_home_feature') }}">PROJECTS</a>
+                <a href="{{ path('app_home') }}">NEWS</a>
+                <a href="{{ path('app_products') }}">DEALERS</a>
+                <a href="{{ path('app_home_feature') }}">PORTFOLIO</a>
+            </div>
+            <div class="footer-contact">
+                <div class="social-links">
+                    <a href="https://facebook.com">Facebook</a>
+                    <a href="https://instagram.com">Instagram</a>
+                    <a href="https://twitter.com">Twitter</a>
+                    <a href="https://vimeo.com">Vimeo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                <p>© 2025 MIZA</p>
+                <div class="legal-links">
+                    <a href="{{ path('app_home') }}">Privacy</a>
+                    <a href="{{ path('app_home') }}">Terms</a>
+                    <a href="{{ path('app_home') }}">Site Credits</a>
+                    <a href="{{ path('app_home') }}">Cookie Settings</a>
+                </div>
+            </div>
+            <div class="footer-logo">
+                <!-- Two logos for different modes -->
+                <img src="{{ asset('assets/images/logo MIZA.png') }}" alt="MIZA Logo Dark" class="miza-footer-logo logo-light">
+                <img src="{{ asset('assets/images/logo MIZA Abyeth.png') }}" alt="MIZA Logo Light" class="miza-footer-logo logo-dark">
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+/* Footer Styles */
+.site-footer {
+    padding: 60px 0 30px;
+    background-color: #fff; /* White background in light mode */
+    color: #000000;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark-mode .site-footer,
+body.dark-mode .site-footer {
+    background-color: #2d2d2d;
+    color: #fff;
+}
+
+.footer-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.footer-menu a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+html.dark-mode .footer-menu a,
+body.dark-mode .footer-menu a {
+    color: #fff;
+}
+
+.footer-menu a:hover {
+    color: #000000;
+}
+
+html.dark-mode .footer-menu a:hover,
+body.dark-mode .footer-menu a:hover {
+    color: #999;
+}
+
+.footer-contact {
+    text-align: right;
+}
+
+.contact-info {
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.social-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.social-links a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+html.dark-mode .social-links a,
+body.dark-mode .social-links a {
+    color: #fff;
+}
+
+.social-links a:hover {
+    color: #000000;
+}
+
+html.dark-mode .social-links a:hover,
+body.dark-mode .social-links a:hover {
+    color: #999;
+}
+
+.newsletter-signup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+html.dark-mode .newsletter-signup,
+body.dark-mode .newsletter-signup {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.newsletter-signup svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    fill: currentColor;
+}
+
+.newsletter-signup:hover {
+    color: #000000;
+}
+
+html.dark-mode .newsletter-signup:hover,
+body.dark-mode .newsletter-signup:hover {
+    color: #999;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-legal {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-legal p {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+}
+
+.legal-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.legal-links a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+}
+
+html.dark-mode .legal-links a,
+body.dark-mode .legal-links a {
+    color: #fff;
+}
+
+.legal-links a:hover {
+    color: #000000;
+}
+
+html.dark-mode .legal-links a:hover,
+body.dark-mode .legal-links a:hover {
+    color: #999;
+}
+
+.footer-logo {
+    height: 40px;
+    position: relative;
+}
+
+.miza-footer-logo {
+    height: 40px;
+    width: auto;
+    transition: opacity 0.3s ease;
+}
+
+/* Logo switching between dark and light modes */
+.logo-dark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0; /* Hidden by default in light mode */
+}
+
+/* Light mode: Show light logo, hide dark logo */
+.logo-light {
+    opacity: 1;
+}
+
+/* Dark mode: Hide light logo, show dark logo */
+html.dark-mode .logo-light,
+body.dark-mode .logo-light {
+    opacity: 0;
+}
+
+html.dark-mode .logo-dark,
+body.dark-mode .logo-dark {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .footer-nav {
+        flex-direction: column;
+    }
+
+    .footer-menu {
+        grid-template-columns: repeat(2, 1fr);
+        margin-bottom: 30px;
+    }
+
+    .footer-contact {
+        text-align: left;
+    }
+
+    .social-links {
+        justify-content: flex-start;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-legal {
+        margin-bottom: 20px;
+    }
+
+    .legal-links {
+        flex-wrap: wrap;
+    }
+
+    .footer-logo {
+        margin-top: 20px;
+    }
+}
+</style>

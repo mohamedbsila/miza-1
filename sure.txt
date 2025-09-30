@@ -1,0 +1,116 @@
+# Light Switch Implementation
+
+## HTML Structure
+```html
+<button class="light-switch-toggle" aria-label="Toggle dark mode">
+    <img src="https://www.svgrepo.com/show/441672/light-switch-on.svg" alt="Light Switch On" class="switch-on">
+    <img src="https://www.svgrepo.com/show/441673/light-switch-off.svg" alt="Light Switch Off" class="switch-off">
+</button>
+```
+
+## CSS Styling
+```css
+/* Make light switch smaller on mobile */
+@media (max-width: 767px) {
+    .light-switch-toggle {
+        width: 40px !important;
+        height: 40px !important;
+        left: 10px !important;
+    }
+    
+    .light-switch-toggle img {
+        width: 50px !important;
+        height: 50px !important;
+    }
+}
+
+/* Even smaller for very small screens */
+@media (max-width: 480px) {
+    .light-switch-toggle {
+        width: 35px !important;
+        height: 35px !important;
+        left: 5px !important;
+    }
+    
+    .light-switch-toggle img {
+        width: 40px !important;
+        height: 40px !important;
+    }
+}
+```
+
+## JavaScript Functionality
+```javascript
+// Light switch functionality for product images
+const lightSwitch = document.querySelector('.light-switch-toggle');
+let isLightOn = false;
+
+function toggleAllProductImages() {
+    const productCards = document.querySelectorAll('.product-card');
+    productCards.forEach(card => {
+        // Toggle main product image
+        if (card.querySelector('.product-image-photo.hover-image')) {
+            const mainImage = card.querySelector('.product-image-photo:not(.hover-image)');
+            const hoverImage = card.querySelector('.product-image-photo.hover-image');
+            
+            if (isLightOn) {
+                mainImage.style.opacity = '1';
+                hoverImage.style.opacity = '0';
+            } else {
+                mainImage.style.opacity = '0';
+                hoverImage.style.opacity = '1';
+            }
+        }
+
+        // Toggle color variant images
+        const variantImages = card.querySelectorAll('.variants img');
+        variantImages.forEach(img => {
+            const currentSrc = img.src;
+            if (!isLightOn && currentSrc.includes('Off')) {
+                img.src = currentSrc.replace('Off', 'On');
+            } else if (isLightOn && currentSrc.includes('On')) {
+                img.src = currentSrc.replace('On', 'Off');
+            }
+        });
+    });
+    
+    isLightOn = !isLightOn;
+    
+    // Toggle light switch appearance
+    if (isLightOn) {
+        lightSwitch.classList.add('lights-on');
+    } else {
+        lightSwitch.classList.remove('lights-on');
+    }
+    
+    // Toggle switch icons
+    lightSwitch.querySelector('.switch-on').style.opacity = isLightOn ? '0' : '1';
+    lightSwitch.querySelector('.switch-off').style.opacity = isLightOn ? '1' : '0';
+}
+
+// Add click event listener to light switch
+lightSwitch.addEventListener('click', function() {
+    toggleAllProductImages();
+});
+```
+
+## Image Sources
+- On state: https://www.svgrepo.com/show/441672/light-switch-on.svg
+- Off state: https://www.svgrepo.com/show/441673/light-switch-off.svg
+
+## Implementation Notes
+1. The switch toggles between two states: lights on and lights off
+2. When clicked, it changes product images from "Off" to "On" state by:
+   - Modifying the opacity of main product images
+   - Swapping image sources for variant thumbnails
+3. The switch itself visually changes between on/off states
+4. The functionality specifically targets product cards with the class `.product-card`
+5. For main images, it uses opacity to toggle between regular and hover images
+6. For variant thumbnails, it replaces "Off" with "On" in image URLs
+
+## Integration Steps
+1. Add the HTML button to the template (typically in the navigation)
+2. Include the CSS in your stylesheet
+3. Add the JavaScript to your main JS file or inline script
+4. Ensure product images follow naming convention with "On" and "Off" in filenames
+5. Test on different screen sizes to verify responsive behavior

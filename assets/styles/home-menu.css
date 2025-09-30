@@ -1,0 +1,31 @@
+/* Home page specific menu styles to match other pages */
+body.home .subcategory a {
+    display: block;
+    visibility: visible;
+    position: static;
+    left: auto;
+    top: auto;
+    width: 225px;
+    height: 32px;
+    z-index: auto;
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration-color: rgb(255, 255, 255);
+    text-align: left;
+    padding: 5px 10px;
+    margin: 0;
+    border: none;
+    box-sizing: border-box;
+}
+
+/* Ensure consistent styles in dark mode */
+body.dark-mode.home .subcategory a {
+    color: rgb(255, 255, 255);
+    text-decoration-color: rgb(255, 255, 255);
+}
+
+/* Ensure consistent hover styles */
+body.home .subcategory a:hover {
+    color: rgba(255, 255, 255, 0.8);
+}

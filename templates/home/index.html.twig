@@ -1,0 +1,114 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MIZA | Luxury Lighting & Home Decor{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/products.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/cart.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/styleP.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/visual-comfort.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/navigation.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/meet-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/hero.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/sections.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/styles/home-menu.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('assets/js/main.js') }}"></script>
+    <script src="{{ asset('assets/js/shop-slideshow.js') }}"></script>
+{% endblock %}
+
+{% block body %}
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Integrated Logo -->
+    <section class="hero-section">
+        <div class="hero-image">
+            <img src="{{ asset(content.hero.image ?? 'assets/images/464949950_2012981075804365_7766533349930169955_n.jpeg') }}" alt="Hero Image">
+        </div>
+        <!-- Hero Logo positioned within hero section -->
+        <div class="hero-logo">
+            <object data="{{ asset('assets/images/logo MIZA Abyeth (1).png') }}" type="image/png" class="miza-logo"></object>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>{{ content.hero.title ?? 'Exclusive Hand Crafted Designs' }}</h2>
+                <a href="{{ path('app_products') }}" class="hero-button">{{ content.hero.buttonText ?? 'Shop Now' }}</a>
+            </div>
+        </div>
+    </section>
+    <!-- Shop Section -->
+    <section class="shop-section">
+        <button class="nav-arrow prev" aria-label="Previous image">
+            <svg viewBox="0 0 24 24">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+        </button>
+        <button class="nav-arrow next" aria-label="Next image">
+            <svg viewBox="0 0 24 24">
+                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+        </button>
+        <div class="shop-content">
+            <h1 class="shop-title">GALLERY</h1>
+            <div class="shop-underline"></div>
+        </div>
+        <div class="shop-images">
+            <img src="{{ asset(content.shop.image1 ?? 'assets/img/f090c99e-74de-4204-830f-00d0bce93655.jpeg') }}" alt="Shop Image 1" class="active" loading="lazy">
+            <img src="{{ asset(content.shop.image2 ?? 'assets/img/6cd0a12b-65be-4113-8839-287b8d6d65f2.jpeg') }}" alt="Shop Image 2" loading="lazy">
+            <img src="{{ asset(content.shop.image3 ?? 'assets/img/f3a9cbfe-81b9-47bc-9d4c-a5a1e14711bb.jpeg') }}" alt="Shop Image 3" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Meet Our Icons Section -->
+    <section class="meet-icons">
+        <div class="icons-container">
+            <div class="icons-image">
+                <img src="{{ asset(content.icons.image ?? 'assets/pic/hex/119792785_2620997588214115_1340898421601523763_n..jpg') }}" alt="Elegant illustration of lighting design" loading="lazy">
+            </div>
+            <div class="icons-content">
+                <h2>Our Features</h2>
+                <p>What makes us special</p>
+                <a href="{{ path('app_home_feature') }}" class="shop-icons-btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section H2 White Color -->
+    <style>
+        .hero-section .hero-text h2 {
+            color: #ffffff !important;
+        }
+    </style>
+    
+
+
+    
+
+    
+    </section>
+
+    <!-- Services Sections -->
+    <section class="services-section">
+        <!-- Systems Services -->
+        <div class="service-item systems-service">
+            <div class="service-image">
+                <img src="{{ asset(content.systems.image ?? 'assets/img/f090c99e-74de-4204-830f-00d0bce93655.jpeg') }}" alt="Systems Services" loading="lazy">
+            </div>
+            <div class="service-content">
+                <h2>Our Story</h2>
+                <p>Enhance the aesthetics, ambiance and functionality of your space by revolutionizing your lighting and technology experience. Our team creates multi-layered lighting and shading plans that elevate the overall design.</p>
+                <a href="{{ path('app_home_feature') }}" class="explore-btn">EXPLORE SYSTEMS</a>
+            </div>
+        </div>
+
+      
+
+{% endblock %}

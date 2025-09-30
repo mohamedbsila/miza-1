@@ -1,0 +1,668 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Account | MIZA{% endblock %}
+
+{% block body %}
+<div class="auth-container">
+    <div class="auth-box">
+        <!-- Left Panel -->
+        <div class="side-panel">
+            <div class="panel login-panel active">
+                <img src="{{ asset('assets/img/5/8989dfaf-3a19-45c2-9eb7-18a957ba117e.jpeg') }}" alt="Login">
+                <div class="panel-content">
+                    <h2>Welcome Back!</h2>
+                    <p>Login to access your account and explore our products.</p>
+                </div>
+            </div>
+            <div class="panel register-panel">
+                <img src="{{ asset('assets/img/5/8989dfaf-3a19-45c2-9eb7-18a957ba117e.jpeg') }}" alt="Register">
+                <div class="panel-content">
+                    <h2>Join Us!</h2>
+                    <p>Create an account to start your journey with us.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="forms-container">
+            <!-- Login Form -->
+            <div class="form-section login-section active">
+                <h2>Sign In</h2>
+                {% if error %}
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                        {% if error.messageKey == 'Invalid credentials.' %}
+                            The email or password you entered is incorrect. Please try again.
+                        {% else %}
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {% for message in app.flashes('error') %}
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                <form method="post" action="{{ path('app_login_check') }}">
+                    <div class="form-group">
+                        <label for="username">Email</label>
+                        <input type="email" name="_username" id="username" class="form-control" value="{{ last_username }}" required autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" name="_password" id="password" class="form-control" required>
+                    </div>
+                    <div class="form-group form-check">
+                        <input type="checkbox" class="form-check-input" id="remember_me" name="_remember_me">
+                        <label class="form-check-label" for="remember_me">Remember me</label>
+                    </div>
+                    {% if csrf_token_intention is not defined %}
+                        {% set csrf_token_intention = 'authenticate' %}
+                    {% endif %}
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token(csrf_token_intention) }}">
+                    <input type="hidden" name="_target_path" value="{{ app.request.headers.get('referer') }}">
+                    <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                </form>
+                <p class="toggle-text">Don't have an account? <a href="#" class="toggle-auth">Sign up</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div class="form-section register-section">
+                <h2>Create Account</h2>
+                {% for message in app.flashes('error') %}
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                {{ form_start(registrationForm) }}
+                <div class="row">
+                    <div class="col-md-6 col-sm-12 mb-3">
+                        {{ form_row(registrationForm.firstName, {
+                            'attr': {
+                                'class': 'form-control'
+                            }
+                        }) }}
+                    </div>
+                    <div class="col-md-6 col-sm-12 mb-3">
+                        {{ form_row(registrationForm.lastName, {
+                            'attr': {
+                                'class': 'form-control'
+                            }
+                        }) }}
+                    </div>
+                </div>
+                {{ form_row(registrationForm.email, {
+                    'attr': {
+                        'class': 'form-control'
+                    }
+                }) }}
+                {{ form_row(registrationForm.plainPassword, {
+                    'attr': {
+                        'class': 'form-control'
+                    }
+                }) }}
+                {{ form_row(registrationForm.agreeTerms) }}
+                <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                {{ form_end(registrationForm) }}
+                <p class="toggle-text">Already have an account? <a href="#" class="toggle-auth">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+<style>
+    .auth-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background-color: #f8f9fa;
+        margin-top: 0;
+    }
+
+    .auth-box {
+        display: flex;
+        width: 1000px;
+        max-width: 95%;
+        min-height: 650px;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .side-panel {
+        position: absolute;
+        width: 40%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 2;
+    }
+
+    .panel {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .panel.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.1);
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .panel.active img {
+        transform: scale(1);
+    }
+
+    .panel-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        color: white;
+        transform: translateY(10px);
+        opacity: 0;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .panel.active .panel-content {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .panel-content h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .panel-content p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    .forms-container {
+        width: 60%;
+        padding: 3rem 4rem;
+        margin-left: 40%;
+        position: relative;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1;
+        min-height: 600px;
+    }
+
+    .form-section {
+        position: absolute;
+        width: calc(100% - 8rem);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: translateX(50px);
+        display: none;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .form-section.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        position: relative;
+        display: flex;
+    }
+
+    .form-section h2 {
+        margin-bottom: 2rem;
+        color: #000000;
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #555;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        border: 2px solid #eee;
+        background-color: white;
+        width: 100%;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #000000;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        outline: none;
+    }
+
+    .btn-primary {
+        background-color: #000000;
+        border: none;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        color: white;
+        width: 100%;
+        margin-top: 1.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #1a1c09;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .toggle-text {
+        text-align: center;
+        margin-top: 2rem;
+        color: #666;
+    }
+
+    .toggle-auth {
+        color: #000000;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .toggle-auth:hover {
+        color: #1a1c09;
+    }
+
+    .alert {
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.5rem;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        border: 1px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .alert i {
+        font-size: 1.1rem;
+    }
+
+    .alert-danger {
+        background-color: rgba(220, 53, 69, 0.1);
+        border-color: rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+    }
+
+    .form-check {
+        margin: 1rem 0;
+    }
+
+    .form-check-input {
+        margin-right: 0.5rem;
+    }
+
+    .form-check-label {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    /* Dark mode styles */
+    html.dark-mode .auth-container {
+        background-color: #1a1a1a;
+    }
+
+    html.dark-mode .auth-box {
+        background: #2a2a2a;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    html.dark-mode .form-control {
+        background-color: #333;
+        border-color: #444;
+        color: white;
+    }
+
+    html.dark-mode .form-control:focus {
+        border-color: #fff;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+    }
+
+    html.dark-mode .form-group label {
+        color: #ccc;
+    }
+
+    html.dark-mode .form-section h2,
+    html.dark-mode .toggle-auth {
+        color: white;
+    }
+
+    html.dark-mode .toggle-text {
+        color: #999;
+    }
+
+    html.dark-mode .btn-primary {
+        background-color: white;
+        color: #1a1a1a;
+    }
+
+    html.dark-mode .btn-primary:hover {
+        background-color: #e6e6e6;
+        box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+    }
+
+    html.dark-mode .alert-danger {
+        background-color: rgba(220, 53, 69, 0.2);
+        border-color: rgba(220, 53, 69, 0.3);
+        color: #ff6b6b;
+    }
+
+    html.dark-mode .form-check-label {
+        color: #aaa;
+    }
+
+    /* Desktop-specific styles */
+    @media (min-width: 992px) {
+        .auth-container {
+            padding: 0;
+        }
+        
+        .auth-box {
+            max-width: 90%;
+            min-height: 650px;
+        }
+        
+        .forms-container {
+            padding: 3rem 4rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 150px;
+        }
+        
+        .form-section {
+            min-height: auto;
+            height: auto;
+        }
+        
+        .form-section.register-section {
+            min-height: auto;
+        }
+        
+        .form-section.register-section.active {
+            position: relative;
+            display: flex;
+            height: auto;
+        }
+    }
+
+    /* Improved mobile styles */
+    @media (max-width: 768px) {
+        .auth-container {
+            margin-top: 6rem;
+        }
+        
+        .auth-box {
+            flex-direction: column;
+            height: auto;
+            min-height: auto;
+        }
+
+        .side-panel {
+            position: relative;
+            width: 100%;
+            height: 200px;
+        }
+
+        .forms-container {
+            width: 100%;
+            margin-left: 0;
+            padding: 1.5rem;
+            min-height: auto;
+            height: auto;
+        }
+
+        .form-section {
+            position: static;
+            width: 100%;
+            margin-bottom: 0;
+            overflow-y: visible;
+            max-height: none;
+            height: auto;
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            position: static;
+        }
+        
+        .form-section.login-section,
+        .form-section.register-section {
+            height: auto;
+            min-height: auto;
+            padding-bottom: 1rem;
+            margin: 0;
+        }
+        
+        .form-section h2 {
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+    }
+    
+    /* Additional small device optimizations */
+    @media (max-width: 576px) {
+        .auth-container {
+            padding: 0;
+            margin: 0;
+            margin-top: 6rem;
+            min-height: calc(100vh - 4rem);
+            align-items: flex-start;
+        }
+        
+        .auth-box {
+            max-width: 100%;
+            box-shadow: none;
+            min-height: auto;
+            border-radius: 0;
+            height: auto;
+        }
+        
+        .forms-container {
+            padding: 1rem;
+            height: auto;
+        }
+        
+        .form-section {
+            width: 100%;
+            position: static;
+        }
+        
+        .side-panel {
+            height: 150px;
+        }
+        
+        .panel-content h2 {
+            font-size: 1.5rem;
+        }
+        
+        .panel-content p {
+            font-size: 0.9rem;
+        }
+        
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            margin-top: 0;
+        }
+        
+        .row {
+            margin-left: -0.5rem;
+            margin-right: -0.5rem;
+        }
+        
+        .col-md-6, .col-sm-12 {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+        
+        .toggle-text {
+            margin-top: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleButtons = document.querySelectorAll('.toggle-auth');
+    const loginPanel = document.querySelector('.login-panel');
+    const registerPanel = document.querySelector('.register-panel');
+    const loginSection = document.querySelector('.login-section');
+    const registerSection = document.querySelector('.register-section');
+    const sidePanel = document.querySelector('.side-panel');
+    const formsContainer = document.querySelector('.forms-container');
+    const authBox = document.querySelector('.auth-box');
+
+    // Function to adjust the height of the auth box when register form is active
+    function adjustAuthBoxHeight() {
+        if (window.innerWidth >= 992) {
+            if (registerSection.classList.contains('active')) {
+                // Ensure auth box is tall enough for registration form
+                const registerHeight = registerSection.offsetHeight;
+                const minHeight = Math.max(650, registerHeight + 100); // Minimum height with padding
+                
+                authBox.style.minHeight = `${minHeight}px`;
+                formsContainer.style.minHeight = `${minHeight}px`;
+            } else {
+                // Reset to default height for login form
+                authBox.style.minHeight = '650px';
+                formsContainer.style.minHeight = '150px';
+            }
+        } else {
+            // Reset for mobile view
+            authBox.style.minHeight = '';
+            formsContainer.style.minHeight = '';
+            authBox.style.height = 'auto';
+            formsContainer.style.height = 'auto';
+        }
+    }
+
+    toggleButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Toggle panels
+            loginPanel.classList.toggle('active');
+            registerPanel.classList.toggle('active');
+            
+            // Toggle forms - completely hide one and show the other
+            loginSection.classList.toggle('active');
+            registerSection.classList.toggle('active');
+            
+            // Adjust height for desktop view when switching forms
+            adjustAuthBoxHeight();
+            
+            // Adjust for mobile screens
+            const isMobile = window.innerWidth < 768;
+            
+            // Animate side panel
+            if (loginPanel.classList.contains('active')) {
+                sidePanel.style.transform = 'translateX(0)';
+                formsContainer.style.transform = 'translateX(0)';
+                
+                if (isMobile) {
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                }
+            } else {
+                if (isMobile) {
+                    sidePanel.style.transform = 'translateX(0)';
+                    formsContainer.style.transform = 'translateX(0)';
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                } else {
+                    sidePanel.style.transform = 'translateX(150%)';
+                    formsContainer.style.transform = 'translateX(-66.67%)';
+                }
+            }
+        });
+    });
+
+    // Handle resize events to adjust form display
+    window.addEventListener('resize', function() {
+        const isMobile = window.innerWidth < 768;
+        
+        if (isMobile) {
+            sidePanel.style.transform = 'translateX(0)';
+            formsContainer.style.transform = 'translateX(0)';
+        } else {
+            // Restore desktop transforms based on active form
+            if (loginPanel.classList.contains('active')) {
+                sidePanel.style.transform = 'translateX(0)';
+                formsContainer.style.transform = 'translateX(0)';
+            } else {
+                sidePanel.style.transform = 'translateX(150%)';
+                formsContainer.style.transform = 'translateX(-66.67%)';
+            }
+        }
+        
+        // Adjust heights on window resize
+        adjustAuthBoxHeight();
+    });
+    
+    // Initial height adjustment
+    adjustAuthBoxHeight();
+});
+</script>
+{% endblock %} 

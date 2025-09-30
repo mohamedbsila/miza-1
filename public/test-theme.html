@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Theme Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .dark-mode { background: #333; color: white; }
+        .light-mode { background: white; color: #333; }
+        .status { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Theme Test Page</h1>
+    <div class="status">
+        <h3>Current Theme Status:</h3>
+        <p>data-theme attribute: <span id="data-theme"></span></p>
+        <p>dark-mode class: <span id="dark-class"></span></p>
+        <p>localStorage theme: <span id="local-theme"></span></p>
+    </div>
+    
+    <button onclick="setTheme('dark')">Force Dark</button>
+    <button onclick="setTheme('light')">Force Light</button>
+    <button onclick="clearStorage()">Clear Storage</button>
+    <button onclick="location.reload()">Reload</button>
+    
+    <script>
+        function updateStatus() {
+            document.getElementById('data-theme').textContent = document.documentElement.getAttribute('data-theme') || 'none';
+            document.getElementById('dark-class').textContent = document.documentElement.classList.contains('dark-mode') ? 'yes' : 'no';
+            document.getElementById('local-theme').textContent = localStorage.getItem('theme') || 'none';
+        }
+        
+        function setTheme(theme) {
+            localStorage.setItem('theme', theme);
+            document.documentElement.setAttribute('data-theme', theme);
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+                document.body.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+                document.body.classList.remove('dark-mode');
+            }
+            updateStatus();
+        }
+        
+        function clearStorage() {
+            localStorage.removeItem('theme');
+            updateStatus();
+        }
+        
+        // Initialize
+        updateStatus();
+        
+        // Test the theme logic from our main file
+        console.log('Initial theme check:');
+        console.log('localStorage theme:', localStorage.getItem('theme'));
+        console.log('data-theme:', document.documentElement.getAttribute('data-theme'));
+        console.log('has dark-mode class:', document.documentElement.classList.contains('dark-mode'));
+    </script>
+</body>
+</html>

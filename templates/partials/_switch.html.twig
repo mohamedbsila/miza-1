@@ -1,0 +1,269 @@
+{# Light switch button for toggling product images between on/off states #}
+<button class="light-switch-toggle" aria-label="Toggle dark mode">
+    <img src="https://www.svgrepo.com/show/441672/light-switch-on.svg" alt="Light Switch On" class="switch-on">
+    <img src="https://www.svgrepo.com/show/441673/light-switch-off.svg" alt="Light Switch Off" class="switch-off">
+</button>
+
+<style>
+/* Animation for light switch */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); }
+    50% { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); }
+    100% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); }
+}
+
+/* Light switch styling */
+.light-switch-toggle {
+    position: relative;
+    width: 70px;  /* Bigger size for desktop */
+    height: 70px; /* Bigger size for desktop */
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.3);
+    border: 3px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    animation: pulse 2s ease-in-out 1s;
+}
+
+.light-switch-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .light-switch-toggle {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Add a subtle glow effect to make the switch more visible */
+.light-switch-container {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.light-switch-toggle img {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    transition: opacity 0.3s ease;
+}
+
+.light-switch-toggle .switch-on {
+    opacity: 1;
+}
+
+.light-switch-toggle .switch-off {
+    opacity: 0;
+}
+
+body.dark-mode .light-switch-toggle .switch-on {
+    opacity: 0;
+}
+
+body.dark-mode .light-switch-toggle .switch-off {
+    opacity: 1;
+}
+
+/* Responsive adjustments for different screen sizes */
+@media (max-width: 1200px) {
+    .light-switch-toggle {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .light-switch-toggle img {
+        width: 60px !important;
+        height: 60px !important;
+    }
+}
+
+/* Make light switch smaller on mobile */
+@media (max-width: 767px) {
+    .light-switch-toggle {
+        width: 50px !important;
+        height: 50px !important;
+    }
+    
+    .light-switch-toggle img {
+        width: 50px !important;
+        height: 50px !important;
+    }
+    
+    .light-switch-container {
+        left: 20px !important;
+    }
+}
+
+/* Even smaller for very small screens */
+@media (max-width: 480px) {
+    .light-switch-toggle {
+        width: 45px !important;
+        height: 45px !important;
+    }
+    
+    .light-switch-toggle img {
+        width: 45px !important;
+        height: 45px !important;
+    }
+    
+    .light-switch-container {
+        left: 15px !important;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Light switch functionality for product images
+    const lightSwitch = document.querySelector('.light-switch-toggle');
+    // Initialize isLightOn based on dark mode state
+    let isLightOn = !document.body.classList.contains('dark-mode');
+    
+    // Function to update switch appearance
+    function updateSwitchState(isDarkMode) {
+        isLightOn = !isDarkMode;
+        lightSwitch.querySelector('.switch-on').style.opacity = isLightOn ? '1' : '0';
+        lightSwitch.querySelector('.switch-off').style.opacity = isLightOn ? '0' : '1';
+        lightSwitch.classList.toggle('lights-on', !isLightOn);
+    }
+    
+    // Set initial switch state
+    updateSwitchState(document.body.classList.contains('dark-mode'));
+    
+    // Listen for theme changes
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.target.classList.contains('dark-mode')) {
+                updateSwitchState(true);
+            } else {
+                updateSwitchState(false);
+            }
+        });
+    });
+    
+    // Start observing the body element for class changes
+    observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    
+    function toggleProductImages() {
+        {% if app.request.get('_route') == 'app_products' %}
+            // Index page functionality - toggle all product cards
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                // Toggle main product image
+                if (card.querySelector('.product-image-photo.hover-image')) {
+                    const mainImage = card.querySelector('.product-image-photo:not(.hover-image)');
+                    const hoverImage = card.querySelector('.product-image-photo.hover-image');
+                    
+                    if (isLightOn) {
+                        mainImage.style.opacity = '1';
+                        hoverImage.style.opacity = '0';
+                    } else {
+                        mainImage.style.opacity = '0';
+                        hoverImage.style.opacity = '1';
+                    }
+                }
+
+                // Toggle color variant images
+                const variantImages = card.querySelectorAll('.variants img');
+                variantImages.forEach(img => {
+                    const currentSrc = img.src;
+                    if (!isLightOn && currentSrc.includes('Off')) {
+                        img.src = currentSrc.replace('Off', 'On');
+                    } else if (isLightOn && currentSrc.includes('On')) {
+                        img.src = currentSrc.replace('On', 'Off');
+                    }
+                });
+            });
+        {% else %}
+            // Product detail page functionality
+            // Toggle main product image
+            const mainImage = document.getElementById('main-product-image');
+            if (mainImage) {
+                const currentSrc = mainImage.src;
+                
+                // Check if image has On/Off naming convention
+                if (!isLightOn && currentSrc.includes('Off')) {
+                    mainImage.src = currentSrc.replace('Off', 'On');
+                } else if (isLightOn && currentSrc.includes('On')) {
+                    mainImage.src = currentSrc.replace('On', 'Off');
+                } else {
+                    // For images without On/Off naming convention
+                    // Check if we have stored alternative images in data attributes
+                    const lightOnSrc = mainImage.getAttribute('data-light-on');
+                    const lightOffSrc = mainImage.getAttribute('data-light-off');
+                    
+                    if (lightOnSrc && lightOffSrc) {
+                        mainImage.src = isLightOn ? lightOffSrc : lightOnSrc;
+                    } else {
+                        // If no specific light on/off images, apply a brightness filter
+                        mainImage.style.filter = isLightOn ? 'brightness(1)' : 'brightness(1.5)';
+                    }
+                }
+            }
+            
+            // Toggle thumbnails
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach(thumb => {
+                const currentSrc = thumb.src;
+                
+                // Check if thumbnail has On/Off naming convention
+                if (!isLightOn && currentSrc.includes('Off')) {
+                    thumb.src = currentSrc.replace('Off', 'On');
+                } else if (isLightOn && currentSrc.includes('On')) {
+                    thumb.src = currentSrc.replace('On', 'Off');
+                } else {
+                    // For thumbnails without On/Off naming convention
+                    const lightOnSrc = thumb.getAttribute('data-light-on');
+                    const lightOffSrc = thumb.getAttribute('data-light-off');
+                    
+                    if (lightOnSrc && lightOffSrc) {
+                        thumb.src = isLightOn ? lightOffSrc : lightOnSrc;
+                    } else {
+                        // If no specific light on/off images, apply a brightness filter
+                        thumb.style.filter = isLightOn ? 'brightness(1)' : 'brightness(1.5)';
+                    }
+                }
+            });
+            
+            // Toggle related product images
+            const relatedImages = document.querySelectorAll('.product-image-photo');
+            relatedImages.forEach(img => {
+                if (img.classList.contains('hover-image')) {
+                    img.style.opacity = isLightOn ? '0' : '1';
+                } else {
+                    img.style.opacity = isLightOn ? '1' : '0';
+                }
+            });
+        {% endif %}
+        
+        isLightOn = !isLightOn;
+        
+        // Toggle light switch appearance
+        if (isLightOn) {
+            lightSwitch.classList.add('lights-on');
+        } else {
+            lightSwitch.classList.remove('lights-on');
+        }
+        
+        // Toggle switch icons
+        lightSwitch.querySelector('.switch-on').style.opacity = isLightOn ? '0' : '1';
+        lightSwitch.querySelector('.switch-off').style.opacity = isLightOn ? '1' : '0';
+    }
+    
+    // Add click event listener to light switch
+    if (lightSwitch) {
+        lightSwitch.addEventListener('click', toggleProductImages);
+    }
+});
+</script>

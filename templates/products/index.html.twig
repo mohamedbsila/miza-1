@@ -1,0 +1,567 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MIZA Collection | MIZA{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .product-image-wrapper {
+            position: relative;
+        }
+        
+        .product-image-photo {
+            width: 100%;
+            height: auto;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .product-image-photo.hover-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+        
+        /* Variants styling */
+        .variants {
+            margin-top: 10px;
+        }
+        
+        .slider-wrapper {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .slider-wrapper img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            margin-right: 4px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-wrapper img:hover {
+            border-color: #333;
+        }
+
+        /* Add these new styles */
+        .filter-categories {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            width: 250px;
+        }
+
+        .filter-btn.active + .filter-categories {
+            display: block;
+        }
+
+        .filter-group {
+            margin-bottom: 15px;
+        }
+
+        .filter-select, .sort-select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .filter-select:hover, .sort-select:hover {
+            border-color: #999;
+        }
+
+        body.dark-mode .filter-categories {
+            background: #1a1a1a;
+            border: 1px solid #333;
+        }
+
+        body.dark-mode .filter-select,
+        body.dark-mode .sort-select {
+            background: #1a1a1a;
+            color: white;
+            border-color: #333;
+        }
+
+        body.dark-mode .filter-select:hover,
+        body.dark-mode .sort-select:hover {
+            border-color: #666;
+        }
+
+        /* Pagination styles */
+        .pagination-container {
+            width: 100%;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .page-item {
+            margin: 0 5px;
+        }
+        
+        .page-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #000;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+            background-color: #fff;
+            font-weight: 500;
+        }
+        
+        .page-item.active .page-link {
+            background-color: #000;
+            color: #fff;
+            border-color: #000;
+        }
+        
+        .page-link:hover {
+            background-color: #f5f5f5;
+            color: #000;
+        }
+        
+        .page-item.disabled .page-link {
+            color: #aaa;
+            pointer-events: none;
+            background-color: #f5f5f5;
+            border-color: #ddd;
+        }
+        
+        /* Dark mode pagination */
+        body.dark-mode .page-link {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            border-color: #4a5568;
+        }
+        
+        body.dark-mode .page-item.active .page-link {
+            background-color: #e2e8f0;
+            color: #2d3748;
+            border-color: #e2e8f0;
+        }
+        
+        body.dark-mode .page-link:hover {
+            background-color: #4a5568;
+        }
+        
+        body.dark-mode .page-item.disabled .page-link {
+            color: #718096;
+            background-color: #1a202c;
+            border-color: #4a5568;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    {# Include the light switch partial #}
+    <div class="light-switch-container" style="position: fixed; top: 50%; left: 30px; transform: translateY(-50%); z-index: 1000;">
+        {% include 'partials/_switch.html.twig' %}
+    </div>
+    
+    <!-- Product Header -->
+    <div class="product-breadcrumb">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/outdoor">Outdoor</a></li>
+                    <li class="breadcrumb-item active">Ceiling</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Product Title Section -->
+    <div class="product-title-section">
+        <div class="container">
+            <h1>MIZA Collection</h1>
+            <p class="description">Explore our premium collection of designer lighting solutions, meticulously crafted with high-quality materials to transform any space. Our curated selection combines exceptional craftsmanship with elegant design, offering versatile options for both modern and classic interiors.</p>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="container">
+            <div class="filter-wrapper">
+                <div class="filter-left">
+                    <button class="filter-btn">FILTER BY</button>
+                    <div class="filter-categories">
+                        <div class="filter-group">
+                            <select name="category" class="filter-select" id="category-select">
+                                <option value="">CATEGORY</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}" {% if app.request.query.get('category') == category.id %}selected{% endif %}>
+                                        {{ category.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                    </div>
+                    <div class="filter-group">
+                            <select name="subcategory" class="filter-select" id="subcategory-select">
+                                <option value="">SUBCATEGORY</option>
+                                {% if app.request.query.get('category') %}
+                                    {% for category in categories %}
+                                        {% if category.id == app.request.query.get('category') %}
+                                            {% for subcategory in category.subcategories %}
+                                                <option value="{{ subcategory.id }}" {% if app.request.query.get('subcategory') == subcategory.id %}selected{% endif %}>
+                                                    {{ subcategory.name }}
+                                                </option>
+                                            {% endfor %}
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endif %}
+                            </select>
+                    </div>
+                    <div class="filter-group">
+                            <select name="finish" class="filter-select">
+                                <option value="">FINISH</option>
+                                {% for finish in finishes %}
+                                    <option value="{{ finish }}" {% if app.request.query.get('finish') == finish %}selected{% endif %}>
+                                        {{ finish }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                </div>
+                        <div class="filter-group">
+                            <select name="style" class="filter-select">
+                                <option value="">STYLE</option>
+                                {% for style in styles %}
+                                    <option value="{{ style }}" {% if app.request.query.get('style') == style %}selected{% endif %}>
+                                        {{ style }}
+                                    </option>
+                                {% endfor %}
+                        </select>
+                    </div>
+                        <div class="filter-group">
+                            <select name="height" class="filter-select">
+                                <option value="">HEIGHT</option>
+                                {% for height in heights %}
+                                    <option value="{{ height }}" {% if app.request.query.get('height') == height %}selected{% endif %}>
+                                        {{ height }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                </div>
+                        <div class="filter-group">
+                            <select name="width" class="filter-select">
+                                <option value="">WIDTH</option>
+                                {% for width in widths %}
+                                    <option value="{{ width }}" {% if app.request.query.get('width') == width %}selected{% endif %}>
+                                        {{ width }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+            </div>
+                        <div class="filter-group">
+                            <select name="designer" class="filter-select">
+                                <option value="">DESIGNER</option>
+                                {% for designer in designers %}
+                                    <option value="{{ designer.id }}" {% if app.request.query.get('designer') == designer.id %}selected{% endif %}>
+                                        {{ designer.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+        </div>
+                        <div class="filter-group">
+                            <select name="collection" class="filter-select">
+                                <option value="">COLLECTION</option>
+                                {% for collection in collections %}
+                                    <option value="{{ collection }}" {% if app.request.query.get('collection') == collection %}selected{% endif %}>
+                                        {{ collection }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+    </div>
+                        <div class="filter-group">
+                            <select name="lamping" class="filter-select">
+                                <option value="">LAMPING</option>
+                                {% for lamp in lampings %}
+                                    <option value="{{ lamp }}" {% if app.request.query.get('lamping') == lamp %}selected{% endif %}>
+                                        {{ lamp }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                    </div>
+                        <div class="filter-group">
+                            <select name="color_temperature" class="filter-select">
+                                <option value="">COLOR TEMPERATURE</option>
+                                {% for temp in colorTemperatures %}
+                                    <option value="{{ temp }}" {% if app.request.query.get('color_temperature') == temp %}selected{% endif %}>
+                                        {{ temp }}K
+                                    </option>
+                                {% endfor %}
+                            </select>
+                    </div>
+                        <div class="filter-group">
+                            <select name="dimming" class="filter-select">
+                                <option value="">DIMMING</option>
+                                {% for dim in dimmings %}
+                                    <option value="{{ dim }}" {% if app.request.query.get('dimming') == dim %}selected{% endif %}>
+                                        {{ dim }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="input_voltage" class="filter-select">
+                                <option value="">INPUT VOLTAGE</option>
+                                {% for voltage in inputVoltages %}
+                                    <option value="{{ voltage }}" {% if app.request.query.get('input_voltage') == voltage %}selected{% endif %}>
+                                        {{ voltage }}V
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="price_range" class="filter-select">
+                                <option value="">PRICE</option>
+                                <option value="0-100" {% if app.request.query.get('price_range') == '0-100' %}selected{% endif %}>$0 - $100</option>
+                                <option value="100-500" {% if app.request.query.get('price_range') == '100-500' %}selected{% endif %}>$100 - $500</option>
+                                <option value="500-1000" {% if app.request.query.get('price_range') == '500-1000' %}selected{% endif %}>$500 - $1000</option>
+                                <option value="1000+" {% if app.request.query.get('price_range') == '1000+' %}selected{% endif %}>$1000+</option>
+                            </select>
+                        </div>
+                        </div>
+                        </div>
+                <div class="filter-right">
+                    <span class="item-count">{{ products|length }} ITEMS</span>
+                    <div class="sort-dropdown">
+                        <select name="sort" class="sort-select">
+                            <option value="featured" {% if app.request.query.get('sort') == 'featured' %}selected{% endif %}>FEATURED</option>
+                            <option value="price_asc" {% if app.request.query.get('sort') == 'price_asc' %}selected{% endif %}>PRICE LOW TO HIGH</option>
+                            <option value="price_desc" {% if app.request.query.get('sort') == 'price_desc' %}selected{% endif %}>PRICE HIGH TO LOW</option>
+                            <option value="newest" {% if app.request.query.get('sort') == 'newest' %}selected{% endif %}>NEWEST</option>
+                        </select>
+                    </div>
+                    </div>
+                    </div>
+                        </div>
+                        </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid-section">
+        <div class="container">
+            {% if search_query is defined and search_query is not empty %}
+                <div class="search-results-info mb-4">
+                    <h2>Search Results for "{{ search_query }}"</h2>
+                    <p>Found {{ all_products_count }} products</p>
+                    </div>
+            {% endif %}
+            
+            {% if products|length > 0 %}
+                <ol class="product-grid">
+                    {% for product in products %}
+                    <li class="product-card" index="{{ loop.index }}">
+                    <div class="product-image-wrapper">
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}">
+                            <picture>
+                                    {% if product.images|length > 0 %}
+                                        {% set primaryImage = null %}
+                                        {% for image in product.images %}
+                                            {% if image.isPrimary %}
+                                                {% set primaryImage = image %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        {% if primaryImage %}
+                                            <img loading="lazy" class="product-image-photo" src="{{ asset('uploads/products/' ~ primaryImage.imageOff) }}" alt="{{ product.name }}">
+                                            <img loading="lazy" class="product-image-photo hover-image" src="{{ asset('uploads/products/' ~ primaryImage.imageOn) }}" alt="{{ product.name }} - Light On">
+                                        {% else %}
+                                            <img loading="lazy" class="product-image-photo" src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}">
+                                        {% endif %}
+                                    {% else %}
+                                        <img loading="lazy" class="product-image-photo" src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}">
+                                    {% endif %}
+                            </picture>
+                        </a>
+                    </div>
+                    <div class="variants">
+                        <ul class="slider-wrapper">
+                            <li aria-selected="false">
+                                <a href="#">
+                                        {# Default image first #}
+                                        <img loading="lazy" 
+                                             src="{{ asset('uploads/products/' ~ product.image) }}" 
+                                             alt="{{ product.name }}"
+                                             title="Default">
+                                        
+                                        {# Then color variants #}
+                                        {% if product.colors|length > 0 %}
+                                            {% for color in product.colors|slice(0, 3) %}
+                                                <img loading="lazy" 
+                                                     src="{{ asset('uploads/products/' ~ color.imageOff) }}" 
+                                                     alt="{{ product.name }} - {{ color.colorName }}"
+                                                     title="{{ color.colorName }}">
+                                            {% endfor %}
+                                        {% endif %}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="product-info">
+                        <div class="name">
+                                <a href="{{ path('app_product_show', {'id': product.id}) }}">{{ product.name }}</a>
+                        </div>
+                        <div class="designer">
+                                <p>{{ product.category ? product.category.name : 'Unknown Designer' }}</p>
+                        </div>
+                        <div class="sku">
+                                <p>{{ product.sku }}</p>
+                        </div>
+                        <div class="price">
+                                <span class="price-final">{{ product.price|number_format(2, '.', ',') }}</span>
+                        </div>
+                        <div class="description">
+                            <p><a href="#">View Additional Finishes</a></p>
+                        </div>
+                    </div>
+                </li>
+                    {% endfor %}
+                </ol>
+                
+                <!-- Pagination -->
+                <div class="pagination-container mt-4 mb-5">
+                    <div class="d-flex justify-content-center">
+                        {{ knp_pagination_render(products, 'pagination/custom_pagination.html.twig') }}
+                    </div>
+                    <div class="text-center mt-2 text-muted">
+                        Showing {{ products.getCurrentPageNumber == 1 ? '1' : ((products.getCurrentPageNumber - 1) * products.getItemNumberPerPage) + 1 }} 
+                        - {{ min(products.getCurrentPageNumber * products.getItemNumberPerPage, products.getTotalItemCount) }} 
+                        of {{ products.getTotalItemCount }} products
+                    </div>
+                </div>
+            {% else %}
+                <div class="no-results">
+                    {% if search_query is defined and search_query is not empty %}
+                        <p>No products found matching "{{ search_query }}"</p>
+                    {% else %}
+                        <p>No products available</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Light switch functionality is now handled in the _switch.html.twig partial
+
+            // Add this to your existing script section
+            const filterBtn = document.querySelector('.filter-btn');
+            const filterCategories = document.querySelector('.filter-categories');
+            
+            // Toggle filter menu
+            if (filterBtn) {
+                filterBtn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            }
+
+            // Close filter menu when clicking outside
+            if (filterBtn && filterCategories) {
+                document.addEventListener('click', function(e) {
+                    if (!filterBtn.contains(e.target) && !filterCategories.contains(e.target)) {
+                        filterBtn.classList.remove('active');
+                    }
+                });
+            }
+
+            // Handle filter changes
+            const filterSelects = document.querySelectorAll('.filter-select');
+            const sortSelect = document.querySelector('.sort-select');
+            const categorySelect = document.getElementById('category-select');
+            const subcategorySelect = document.getElementById('subcategory-select');
+
+            // Function to update subcategories
+            function updateSubcategories() {
+                fetch(`/admin/subcategories/${categorySelect.value}`)
+                    .then(response => response.json())
+                    .then(subcategories => {
+                        // Clear current options
+                        subcategorySelect.innerHTML = '<option value="">SUBCATEGORY</option>';
+                        
+                        // Add new options
+                        subcategories.forEach(subcategory => {
+                            const option = document.createElement('option');
+                            option.value = subcategory.id;
+                            option.textContent = subcategory.name;
+                            subcategorySelect.appendChild(option);
+                        });
+
+                        // If there was a previously selected subcategory, try to re-select it
+                        const currentSubcategory = new URLSearchParams(window.location.search).get('subcategory');
+                        if (currentSubcategory) {
+                            subcategorySelect.value = currentSubcategory;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading subcategories:', error);
+                    });
+            }
+
+            // Listen for category changes
+            if (categorySelect) {
+                categorySelect.addEventListener('change', function() {
+                    updateSubcategories();
+                    // Clear subcategory selection when category changes
+                    subcategorySelect.value = '';
+                    updateFilters();
+                });
+            }
+
+            function updateFilters() {
+                const params = new URLSearchParams(window.location.search);
+                
+                filterSelects.forEach(select => {
+                    if (select.value) {
+                        params.set(select.name, select.value);
+                    } else {
+                        params.delete(select.name);
+                    }
+                });
+
+                if (sortSelect && sortSelect.value) {
+                    params.set('sort', sortSelect.value);
+                }
+
+                window.location.href = `${window.location.pathname}?${params.toString()}`;
+            }
+
+            // Initialize subcategories if category is selected
+            if (categorySelect && categorySelect.value) {
+                updateSubcategories();
+            }
+
+            filterSelects.forEach(select => {
+                select.addEventListener('change', updateFilters);
+            });
+
+            if (sortSelect) {
+                sortSelect.addEventListener('change', updateFilters);
+            }
+        });
+    </script>
+{% endblock %} 

@@ -1,17 +1,1520 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ app.request.locale|default('en') }}" data-theme="dark">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="MIZA.store - Vancouver's #1 Luxury Lighting & Home Decor Destination. Browse our curated collection of designer chandeliers, modern lighting fixtures, artisan furniture, and premium home accessories. Official MIZA Store - Elevating spaces since 2020.">
+        <meta name="keywords" content="MIZA store, MIZA.store, MIZA official store, luxury lighting Vancouver, designer chandeliers, Visual Comfort lighting, modern light fixtures, premium home decor, designer furniture Vancouver, MIZA lighting store, MIZA home decor, MIZA official website, luxury home accessories Canada">
+        <meta name="author" content="MIZA.store">
+        <meta property="og:title" content="MIZA.store | Vancouver's Premier Luxury Lighting & Home Decor Store">
+        <meta property="og:description" content="Discover MIZA.store - Vancouver's exclusive destination for luxury lighting, designer furniture, and premium home decor. Official MIZA store for Visual Comfort lighting and artisan home accessories.">
+        <meta property="og:image" content="{{ absolute_url(asset('assets/images/logo MIZA Abyeth (1).png')) }}">
+        <meta property="og:url" content="https://MIZA.store">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="MIZA.store">
+        <meta property="og:locale" content="en_CA">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@MIZA_store">
+        <meta name="twitter:title" content="MIZA.store | Vancouver's Leading Luxury Lighting Store">
+        <meta name="twitter:description" content="MIZA.store: Vancouver's official destination for luxury lighting, Visual Comfort collections, and premium home decor. Transform your space with designer excellence.">
+        <meta name="twitter:image" content="{{ absolute_url(asset('assets/images/logo MIZA Abyeth (1).png')) }}">
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+        <meta name="geo.region" content="CA-BC">
+        <meta name="geo.placename" content="Vancouver">
+        <meta name="geo.position" content="49.2827;-123.1207">
+        <meta name="ICBM" content="49.2827, -123.1207">
+        <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE">
+        <link rel="canonical" href="https://MIZA.store{{ app.request.pathInfo }}">
+        <title>{% block title %}MIZA.store | Vancouver's Premier Luxury Lighting & Home Decor Store{% endblock %}</title>
+        <link rel="icon" href="{{ asset('assets/images/logo MIZA Abyeth (1).png') }}" type="image/png">
+        
+        <!-- Rich Snippets for Online Store -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": ["Organization", "Store"],
+            "name": "MIZA.store",
+            "url": "https://MIZA.store",
+            "logo": "{{ absolute_url(asset('assets/images/logo MIZA Abyeth (1).png')) }}",
+            "description": "Vancouver's premier luxury lighting and home decor destination. Official MIZA store featuring Visual Comfort lighting and designer home accessories.",
+            "slogan": "Illuminating Spaces with Luxury and Style",
+            "foundingDate": "2020",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "location location",
+                "addressLocality": "location location",
+                "addressRegion": "location location",
+                "postalCode": "location location",
+                "addressCountry": "CA"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": "49.2827",
+                "longitude": "-123.1207"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "0000000000",
+                "contactType": "customer service",
+                "areaServed": ["CA", "US"],
+                "availableLanguage": ["English", "French"]
+            },
+            "sameAs": [
+                "https://www.facebook.com/MIZAstore",
+                "https://www.instagram.com/MIZA.store",
+                "https://twitter.com/MIZA_store",
+                "https://pinterest.com/MIZAstore"
+            ],
+            "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday"
+                ],
+                "opens": "10:00",
+                "closes": "18:00"
+            },
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://MIZA.store/search?q={search_term_string}",
+                "query-input": "required name=search_term_string"
+            }
+        }
+        </script>
+        
+        <!-- Structured Data for Organization -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "MIZA",
+            "url": "https://MIZA.store",
+            "logo": "{{ absolute_url(asset('assets/images/logo MIZA Abyeth (1).png')) }}",
+            "description": "Premium luxury lighting and home decor store in Vancouver",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "location location",
+                "addressLocality": "location location",
+                "addressRegion": "location location",
+                "postalCode": "location location",
+                "addressCountry": "CA"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": "49.2827",
+                "longitude": "-123.1207"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "0000000000",
+                "contactType": "customer service"
+            },
+            "sameAs": [
+                "https://www.facebook.com/MIZAstore",
+                "https://www.instagram.com/MIZA.store",
+                "https://twitter.com/MIZA_store"
+            ]
+        }
+        </script>
+        
+        {# Logging suppression - must be first to prevent console output #}
+        <script src="{{ asset('assets/js/logging.js') }}"></script>
+        
+        {# Theme initialization script - must be in head to prevent flash #}
+        <script>
+            // This minimal script prevents theme flash on page load
+            // Full theme functionality is in theme.js
+            (function() {
+                // Always default to dark mode
+                let theme = 'dark';
+                
+                // Only override if light mode was explicitly chosen
+                if (localStorage.getItem('theme') === 'light') {
+                    theme = 'light';
+                }
+                
+                // Apply theme immediately to prevent flash
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+                
+                // Store the theme in localStorage
+                localStorage.setItem('theme', theme);
+            })();
+        </script>
+
+        {# Theme CSS must be loaded first #}
+        <link rel="stylesheet" href="{{ asset('assets/css/theme.css') }}">
+    
+        <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/products.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/cart.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/styleP.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/visual-comfort.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/navigation.css') }}">
+        
         {% block stylesheets %}
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+            <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+            <style>
+                /* Menu toggle fixes */
+.menu-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9998; /* Higher than hero logo but lower than menu */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}                /* Alert Modal Styling */
+                #customAlert .modal-dialog {
+                    transform: translateY(-50px);
+                    transition: transform 0.3s ease, opacity 0.3s ease;
+                    opacity: 0;
+                }
+                
+                #customAlert.show .modal-dialog {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                
+                #customAlert .modal-content {
+                    border: none;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                    border-radius: 8px;
+                    overflow: hidden;
+                }
+                
+                #customAlert .modal-header {
+                    padding: 1.2rem 1.5rem;
+                    border-bottom: none;
+                }
+                
+                #customAlert .modal-body {
+                    padding: 1.5rem;
+                    font-size: 1.1rem;
+                }
+                
+                #customAlert .modal-footer {
+                    border-top: none;
+                    padding: 0.75rem 1.5rem 1.5rem;
+                    justify-content: center;
+                }
+                
+                #customAlert .btn {
+                    padding: 0.5rem 2rem;
+                    font-weight: 500;
+                    border-radius: 4px;
+                    transition: all 0.2s ease;
+                }
+                
+                #customAlert .btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                }
+                
+                /* Custom alert colors that match the site aesthetic */
+                #customAlert .modal-header.bg-success {
+                    background-color: #b5a79c !important;
+                }
+                
+                #customAlert .modal-header.bg-danger {
+                    background-color: #9e8a7e !important;
+                }
+                
+                #customAlert .modal-header.bg-warning {
+                    background-color: #d2c8be !important;
+                    color: #333 !important;
+                }
+                
+                #customAlert .modal-header.bg-info {
+                    background-color: #a39589 !important;
+                }
+                
+                #customAlert .btn-success {
+                    background-color: #b5a79c;
+                    border-color: #b5a79c;
+                }
+                
+                #customAlert .btn-danger {
+                    background-color: #9e8a7e;
+                    border-color: #9e8a7e;
+                }
+                
+                #customAlert .btn-warning {
+                    background-color: #d2c8be;
+                    border-color: #d2c8be;
+                    color: #333;
+                }
+                
+                #customAlert .btn-info {
+                    background-color: #a39589;
+                    border-color: #a39589;
+                }
+                
+                #customAlert .btn-secondary {
+                    background-color: #6c757d;
+                    border-color: #6c757d;
+                }
+                
+                /* Button hover effects */
+                #customAlert .btn-success:hover {
+                    background-color: #a39589;
+                    border-color: #a39589;
+                }
+                
+                #customAlert .btn-danger:hover {
+                    background-color: #8a786c;
+                    border-color: #8a786c;
+                }
+                
+                #customAlert .btn-warning:hover {
+                    background-color: #c2b8ae;
+                    border-color: #c2b8ae;
+                }
+                
+                #customAlert .btn-info:hover {
+                    background-color: #93857a;
+                    border-color: #93857a;
+                }
+                
+                /* Hide nav bar when menu is open */
+                body.menu-open .main-nav {
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: opacity 0.3s ease, visibility 0.3s ease;
+                }
+                
+                /* Blur other content when menu is open */
+                body.menu-open .container,
+                body.menu-open .site-footer {
+                    filter: blur(5px);
+                    transition: filter 0.3s ease;
+                }
+                
+                .menu-overlay {
+                    position: fixed;
+                    top: 0;
+                    right: -400px;
+                    width: 400px;
+                    height: 100%;
+                    background-color: #fff;
+                    z-index: 9999; /* Higher than menu-backdrop */
+                    overflow-y: auto;
+                    transition: right 0.3s ease;
+                    padding: 80px 30px 30px;
+                    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                }
+                
+                .menu-overlay.active {
+                    right: 0;
+                }
+                
+.menu-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10000; /* Highest z-index to be above menu */
+    color: #000;
+    display: none;
+}
+
+.menu-close.active {
+    display: block;
+}                .menu-category {
+                    margin-bottom: 15px;
+                    transition: transform 0.3s ease, opacity 0.3s ease;
+                    transform: translateX(20px);
+                    opacity: 0;
+                }
+                
+                .menu-overlay.active .menu-category {
+                    transform: translateX(0);
+                    opacity: 1;
+                    transition-delay: calc(var(--index) * 0.1s);
+                }
+                
+                .menu-category a {
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 18px;
+                    transition: color 0.3s ease;
+                }
+                
+                .menu-category a:hover {
+                    color: #000;
+                }
+                
+                /* Subcategories styling */
+                .subcategories {
+                    list-style: none;
+                    padding: 0;
+                    margin: 10px 0 10px 35px;
+                    max-height: 500px;
+                    overflow: hidden;
+                    transition: all 0.3s ease-out;
+                    opacity: 1;
+                    visibility: visible;
+                }
+                
+                .subcategories.collapsed {
+                    max-height: 0;
+                    margin: 0;
+                    opacity: 0;
+                    visibility: hidden;
+                }
+
+                .category-name {
+                    cursor: pointer;
+                    position: relative;
+                    display: block;
+                    padding: 10px 0;
+                    color: #333;
+                }
+
+                body.dark-mode .category-name {
+                    color: #fff;
+                }
+
+                .category-name:hover {
+                    color: #666;
+                }
+
+                .category-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding-right: 10px;
+                }
+
+                .dropdown-toggle {
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    padding: 5px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: transform 0.3s ease;
+                }
+
+                .dropdown-toggle svg {
+                    fill: #333;
+                    transition: fill 0.3s ease;
+                }
+
+                body.dark-mode .dropdown-toggle svg {
+                    fill: #fff;
+                }
+
+                .dropdown-toggle.collapsed {
+                    transform: rotate(-90deg);
+                }
+
+                .dropdown-toggle:hover svg {
+                    fill: #666;
+                }
+
+                body.dark-mode .dropdown-toggle:hover svg {
+                    fill: #ccc;
+                }
+
+                body.dark-mode .category-name:hover {
+                    color: #ccc;
+                }
+
+                .subcategory {
+                    margin-bottom: 8px;
+                    opacity: 1;
+                    visibility: visible;
+                }
+
+                .menu-category {
+                    margin-bottom: 15px;
+                    opacity: 1;
+                    visibility: visible;
+                }
+                
+                .subcategory {
+                    margin-bottom: 8px;
+                    opacity: 0;
+                    transform: translateX(-10px);
+                    transition: all 0.3s ease;
+                }
+                
+                .subcategories.active .subcategory {
+                    opacity: 1;
+                    transform: translateX(0);
+                    transition-delay: calc(var(--index) * 0.05s);
+                }
+                
+                .subcategory a {
+                    font-size: 14px;
+                    color: #333 !important;
+                    text-decoration: none;
+                    display: block;
+                    padding: 5px 10px;
+                    transition: all 0.3s ease;
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateX(0);
+                }
+                
+                .subcategory a:hover {
+                    color: #000 !important;
+                    transform: translateX(10px);
+                }
+
+                /* Dark mode styles for subcategories */
+                body.dark-mode .subcategory a {
+                    color: #fff !important;
+                }
+                
+                body.dark-mode .subcategory a:hover {
+                    color: #ccc !important;
+                }
+
+                /* Force visibility of menu items */
+                .menu-categories,
+                .menu-category,
+                .category-header,
+                .subcategories,
+                .subcategory {
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                }
+
+                .subcategories.collapsed {
+                    opacity: 0 !important;
+                    visibility: hidden !important;
+                    max-height: 0;
+                    margin: 0;
+                }
+                
+                /* Dropdown toggle button styling */
+                .dropdown-toggle {
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    padding: 5px;
+                    margin-left: 10px;
+                    transition: transform 0.3s ease;
+                }
+                
+                .dropdown-toggle.active {
+                    transform: rotate(180deg);
+                }
+                
+                .dropdown-toggle svg {
+                    fill: #666;
+                    transition: fill 0.3s ease;
+                }
+                
+                .dropdown-toggle:hover svg {
+                    fill: #000;
+                }
+                
+                .category-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+                
+                .menu-footer {
+                    margin-top: 40px;
+                    padding-top: 20px;
+                    border-top: 1px solid #eee;
+                }
+                
+                .menu-footer-links {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                }
+                
+                .menu-footer-links li {
+                    margin-bottom: 10px;
+                }
+                
+                .menu-footer-links a {
+                    color: #666;
+                    text-decoration: none;
+                    font-size: 14px;
+                    transition: color 0.3s ease;
+                }
+                
+                .menu-footer-links a:hover {
+                    color: #000;
+                }
+                
+                /* Search icon styling */
+                .search-toggle svg {
+                    width: 18px;
+                    height: 18px;
+                    stroke: #000;  /* Black in light mode */
+                }
+
+                /* Dark mode styles for all elements */
+                body.dark-mode #customAlert .modal-content {
+                    background-color: #2d2d2d;
+                    color: #fff;
+                    border: 1px solid #555;
+                }
+                
+                body.dark-mode #customAlert .modal-header {
+                    border-bottom-color: #555;
+                }
+                
+                body.dark-mode #customAlert .modal-footer {
+                    border-top-color: #555;
+                }
+                
+                body.dark-mode #customAlert .btn {
+                    color: #fff;
+                    background-color: #444;
+                    border-color: #666;
+                }
+                
+                body.dark-mode #customAlert .btn:hover {
+                    background-color: #555;
+                    border-color: #777;
+                }
+                
+                body.dark-mode #customAlert .btn-success {
+                    background-color: #28a745;
+                    border-color: #28a745;
+                }
+                
+                body.dark-mode #customAlert .btn-danger {
+                    background-color: #dc3545;
+                    border-color: #dc3545;
+                }
+                
+                body.dark-mode #customAlert .btn-warning {
+                    background-color: #ffc107;
+                    border-color: #ffc107;
+                    color: #212529;
+                }
+                
+                body.dark-mode #customAlert .btn-info {
+                    background-color: #17a2b8;
+                    border-color: #17a2b8;
+                }
+                
+                body.dark-mode #customAlert .btn-secondary {
+                    background-color: #6c757d;
+                    border-color: #6c757d;
+                }
+
+                body.dark-mode .menu-overlay {
+                    background-color: #2d2d2d;
+                    color: #fff;
+                }
+                
+                body.dark-mode .menu-category a {
+                    color: #fff;
+                }
+                
+                body.dark-mode .menu-category a:hover {
+                    color: #ccc;
+                }
+                
+                body.dark-mode .subcategory a {
+                    color: #aaa;
+                }
+                
+                body.dark-mode .subcategory a:hover {
+                    color: #fff;
+                }
+                
+                body.dark-mode .dropdown-toggle svg {
+                    fill: #aaa;
+                }
+                
+                body.dark-mode .dropdown-toggle:hover svg {
+                    fill: #fff;
+                }
+                
+                body.dark-mode .menu-footer {
+                    border-top-color: #555;
+                }
+                
+                body.dark-mode .menu-footer-links a {
+                    color: #ccc;
+                }
+                
+                body.dark-mode .menu-footer-links a:hover {
+                    color: #fff;
+                }
+                
+                body.dark-mode .menu-close {
+                    color: #fff;
+                }
+                
+                body.dark-mode .search-overlay {
+                    background: rgba(0, 0, 0, 0.8);
+                }
+                
+                body.dark-mode .search-toggle svg {
+                    stroke: #fff;  /* White in dark mode */
+                }
+
+                /* Global breadcrumb dark mode */
+                body.dark-mode .breadcrumb {
+                    background-color: transparent;
+                }
+                
+                body.dark-mode .breadcrumb-item,
+                body.dark-mode .breadcrumb-item a,
+                body.dark-mode .breadcrumb-item.active {
+                    color: #ccc;
+                }
+                
+                body.dark-mode .breadcrumb-item a:hover {
+                    color: #fff;
+                }
+                
+                body.dark-mode .breadcrumb-item + .breadcrumb-item::before {
+                    color: #999;
+                }
+
+                /* Global button dark mode */
+                body.dark-mode .btn {
+                    color: #fff;
+                }
+                
+                body.dark-mode .btn-primary {
+                    background-color: #0d6efd;
+                    border-color: #0d6efd;
+                }
+                
+                body.dark-mode .btn-primary:hover {
+                    background-color: #0b5ed7;
+                    border-color: #0a58ca;
+                }
+                
+                body.dark-mode .btn-secondary {
+                    background-color: #6c757d;
+                    border-color: #6c757d;
+                }
+                
+                body.dark-mode .btn-success {
+                    background-color: #28a745;
+                    border-color: #28a745;
+                }
+                
+                body.dark-mode .btn-danger {
+                    background-color: #dc3545;
+                    border-color: #dc3545;
+                }
+                
+                body.dark-mode .btn-warning {
+                    background-color: #ffc107;
+                    border-color: #ffc107;
+                    color: #212529;
+                }
+                
+                body.dark-mode .btn-info {
+                    background-color: #17a2b8;
+                    border-color: #17a2b8;
+                }
+                
+                body.dark-mode .btn-light {
+                    background-color: #f8f9fa;
+                    border-color: #f8f9fa;
+                    color: #212529;
+                }
+                
+                body.dark-mode .btn-dark {
+                    background-color: #212529;
+                    border-color: #212529;
+                    color: #fff;
+                }
+                
+                body.dark-mode .btn-outline-primary {
+                    color: #0d6efd;
+                    border-color: #0d6efd;
+                }
+                
+                body.dark-mode .btn-outline-primary:hover {
+                    background-color: #0d6efd;
+                    color: #fff;
+                }
+                
+                body.dark-mode .btn-outline-secondary {
+                    color: #6c757d;
+                    border-color: #6c757d;
+                }
+                
+                body.dark-mode .btn-outline-secondary:hover {
+                    background-color: #6c757d;
+                    color: #fff;
+                }
+                
+                body.dark-mode .btn-outline-light {
+                    color: #f8f9fa;
+                    border-color: #f8f9fa;
+                }
+                
+                body.dark-mode .btn-outline-light:hover {
+                    background-color: #f8f9fa;
+                    color: #212529;
+                }
+                
+                /* Search Overlay Styles */
+                .search-overlay {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(255, 255, 255, 0.2);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    z-index: 999; /* Lower z-index to keep logo visible */
+                    display: none;
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                }
+                
+                .search-overlay.active {
+                    display: block;
+                    opacity: 1;
+                }
+                
+                .search-container {
+                    position: relative;
+                    max-width: 800px;
+                    margin: 100px auto 0;
+                    padding: 0 20px;
+                    z-index: 1000;
+                }
+                
+                .search-input-wrapper {
+                    position: relative;
+                    margin-bottom: 30px;
+                    background: rgba(255, 255, 255, 0.1);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border-radius: 8px;
+                    padding: 10px 20px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    display: flex;
+                    align-items: center;
+                }
+                
+                .search-input {
+                    width: 100%;
+                    padding: 15px 50px 15px 0;
+                    font-size: 24px;
+                    border: none;
+                    border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+                    background: transparent;
+                    outline: none;
+                    color: #000;
+                    flex-grow: 1;
+                }
+                
+                .search-button {
+                    background: none;
+                    border: none;
+                    padding: 10px;
+                    cursor: pointer;
+                    margin-left: 10px;
+                    transition: transform 0.2s ease;
+                }
+                
+                .search-button:hover {
+                    transform: scale(1.1);
+                }
+                
+                .search-button svg {
+                    width: 24px;
+                    height: 24px;
+                    stroke: #000;
+                }
+                
+                .search-close {
+                    position: absolute;
+                    top: 20px;
+                    right: 20px;
+                    background: none;
+                    border: none;
+                    font-size: 30px;
+                    cursor: pointer;
+                    color: #000;
+                    z-index: 1001;
+                    width: 40px;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .search-close:hover {
+                    transform: scale(1.1);
+                }
+                
+                .search-results {
+                    background: rgba(255, 255, 255, 0.1);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border-radius: 8px;
+                    max-height: calc(100vh - 250px);
+                    overflow-y: auto;
+                    padding: 20px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                }
+                
+                .search-result-item {
+                    display: flex;
+                    align-items: center;
+                    padding: 15px;
+                    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                    transition: all 0.3s ease;
+                    border-radius: 4px;
+                    color: #000;
+                    text-decoration: none;
+                }
+                
+                .search-result-item:hover {
+                    background: rgba(255, 255, 255, 0.2);
+                    transform: translateY(-2px);
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+                }
+                
+                .search-result-image {
+                    width: 80px;
+                    height: 80px;
+                    object-fit: cover;
+                    margin-right: 20px;
+                    border-radius: 4px;
+                    background: #fff;
+                }
+                
+                .search-result-info {
+                    flex-grow: 1;
+                }
+                
+                .search-result-name {
+                    font-size: 18px;
+                    margin-bottom: 5px;
+                    color: #000;
+                }
+                
+                .search-result-category {
+                    color: rgba(0, 0, 0, 0.6);
+                    font-size: 14px;
+                }
+                
+                .search-result-price {
+                    font-weight: bold;
+                    font-size: 16px;
+                    color: #000;
+                }
+                
+                /* Dark mode styles */
+                body.dark-mode .menu-overlay {
+                    background-color: #1a1a1a;
+                }
+                
+                body.dark-mode .menu-category a {
+                    color: #fff;
+                }
+                
+                body.dark-mode .menu-category a:hover {
+                    color: #ccc;
+                }
+                
+                body.dark-mode .menu-footer {
+                    border-top-color: #333;
+                }
+                
+                body.dark-mode .menu-footer-links a {
+                    color: #999;
+                }
+                
+                body.dark-mode .menu-footer-links a:hover {
+                    color: #fff;
+                }
+                
+                body.dark-mode .menu-close {
+                    color: #fff;
+                }
+                
+                body.dark-mode .search-toggle svg {
+                    stroke: #fff;
+                }
+                
+                body.dark-mode .search-overlay {
+                    background: rgba(0, 0, 0, 0.2);
+                }
+                
+                body.dark-mode .search-input-wrapper,
+                body.dark-mode .search-results {
+                    background: rgba(0, 0, 0, 0.3);
+                    border-color: rgba(255, 255, 255, 0.1);
+                }
+                
+                body.dark-mode .search-input {
+                    color: #fff;
+                    border-bottom-color: rgba(255, 255, 255, 0.2);
+                }
+                
+                body.dark-mode .search-result-item {
+                    border-bottom-color: rgba(255, 255, 255, 0.1);
+                    color: #fff;
+                }
+                
+                body.dark-mode .search-result-name,
+                body.dark-mode .search-result-price {
+                    color: #fff;
+                }
+                
+                body.dark-mode .search-result-category {
+                    color: rgba(255, 255, 255, 0.6);
+                }
+                
+                body.dark-mode .search-result-item:hover {
+                    background: rgba(255, 255, 255, 0.1);
+                }
+                
+                body.dark-mode .search-button svg {
+                    stroke: #fff;
+                }
+                
+                body.dark-mode .search-close {
+                    color: #fff;
+                }
+                
+                /* Light switch styling */
+                .light-switch-toggle {
+                    position: relative;
+                    width: 40px;
+                    height: 40px;
+                    cursor: pointer;
+                    background: none;
+                    border: none;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    overflow: hidden;
+                }
+                
+                /* Add spacing for the theme toggle and other navigation items */
+                .theme-toggle {
+                    margin-left: 20px; /* Add space between logo and theme toggle */
+                }
+                
+                .nav-right {
+                    display: flex;
+                    align-items: center;
+                    gap: 20px; /* Add consistent spacing between all items in nav-right */
+                }
+                
+                /* Make sure the nav-right elements are properly sized */
+                .nav-right button,
+                .nav-right a {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .light-switch-toggle img {
+                    position: absolute;
+                    width: 50px;
+                    height: 50px;
+                    transition: opacity 0.3s ease;
+                }
+                
+                .light-switch-toggle .switch-on {
+                    opacity: 1;
+                }
+                
+                .light-switch-toggle .switch-off {
+                    opacity: 0;
+                }
+                
+                body.dark-mode .light-switch-toggle .switch-on {
+                    opacity: 0;
+                }
+                
+                body.dark-mode .light-switch-toggle .switch-off {
+                    opacity: 1;
+                }
+                
+                /* Make light switch smaller on mobile */
+                @media (max-width: 767px) {
+                    .light-switch-toggle {
+                        width: 40px !important;
+                        height: 40px !important;
+                        left: 10px !important;
+                    }
+                    
+                    .light-switch-toggle img {
+                        width: 50px !important;
+                        height: 50px !important;
+                    }
+                }
+                
+                /* Even smaller for very small screens */
+                @media (max-width: 480px) {
+                    .light-switch-toggle {
+                        width: 35px !important;
+                        height: 35px !important;
+                        left: 5px !important;
+                    }
+                    
+                    .light-switch-toggle img {
+                        width: 40px !important;
+                        height: 40px !important;
+                    }
+                }
+
+                .navbar {
+                    transition: all 0.3s ease;
+                }
+                
+                .navbar-transparent {
+                    background-color: transparent !important;
+                    box-shadow: none;
+                }
+                
+                .navbar-solid {
+                    background-color: #212529 !important;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                }
+
+                .navbar-transparent .nav-link,
+                .navbar-transparent .navbar-brand {
+                    color: #fff !important;
+                }
+
+                .navbar-transparent .navbar-toggler-icon {
+                    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+                }
+
+                .navbar-transparent .navbar-toggler {
+                    border-color: rgba(255,255,255,0.5);
+                }
+
+                .navbar-solid .nav-link,
+                .navbar-solid .navbar-brand {
+                    color: #fff !important;
+                }
+
+                /* Adjust dropdown styles */
+                .navbar-transparent .dropdown-menu {
+                    background-color: rgba(33, 37, 41, 0.9);
+                }
+
+                .navbar-transparent .dropdown-item {
+                    color: #fff;
+                }
+
+                .navbar-transparent .dropdown-item:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                }
+
+                /* Badge style adjustments */
+                .navbar-transparent .badge {
+                    background-color: #fff !important;
+                    color: #212529 !important;
+                }
+
+                /* Dark mode styles */
+                body.dark-mode .navbar-solid {
+                    background-color: #1a1a1a !important;
+                }
+
+                body.dark-mode .navbar-transparent {
+                    background-color: transparent !important;
+                }
+
+                body.dark-mode .navbar-solid .nav-link,
+                body.dark-mode .navbar-solid .navbar-brand {
+                    color: #fff !important;
+                }
+
+                body.dark-mode .navbar-transparent .dropdown-menu {
+                    background-color: rgba(26, 26, 26, 0.9);
+                }
+
+                body.dark-mode .navbar-solid .dropdown-menu {
+                    background-color: #1a1a1a;
+                    border-color: #333;
+                }
+
+                body.dark-mode .dropdown-item {
+                    color: #fff;
+                }
+
+                body.dark-mode .dropdown-item:hover {
+                    background-color: #333;
+                    color: #fff;
+                }
+
+                body.dark-mode .navbar .badge {
+                    background-color: #333 !important;
+                    color: #fff !important;
+                }
+
+                body.dark-mode .navbar-toggler {
+                    border-color: rgba(255,255,255,0.1);
+                }
+
+                /* Dark mode hover states */
+                body.dark-mode .nav-link:hover,
+                body.dark-mode .navbar-brand:hover {
+                    color: rgba(255,255,255,0.8) !important;
+                }
+            </style>
         {% endblock %}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        {# Theme JS must be loaded before other scripts #}
+        <script src="{{ asset('assets/js/theme.js') }}?v={{ 'now'|date('YmdHis') }}" defer></script>
+
+        <meta name="csrf-token" content="{{ csrf_token('delete') }}">
     </head>
-    <body>
-        {% block body %}{% endblock %}
+    <body class="{{ app.request.get('_route') == 'app_home' ? 'home' : '' }}">
+        {% include 'partials/_navigation.html.twig' %}
+
+        <div class="{% if app.request.get('_route') != 'app_home' %}container mt-4{% endif %}">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </div>
+
+        {% include 'partials/_footer.html.twig' %}
+
+        {# Custom Alert Modal System #}
+        <div class="modal fade" id="customAlert" tabindex="-1" aria-labelledby="customAlertLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="customAlertTitle">Notification</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="customAlertMessage">
+                        <!-- Alert message will be inserted here -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% block javascripts %}
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            <script>
+                // Function to toggle subcategories
+                window.toggleSubcategory = function(event, element) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    const categoryItem = element.closest('.menu-category');
+                    const subcategories = categoryItem.querySelector('.subcategories');
+                    const toggleButton = element;
+                    
+                    if (!subcategories || !toggleButton) return;
+                    
+                    // Close all other subcategories first
+                    document.querySelectorAll('.menu-category').forEach(category => {
+                        if (category !== categoryItem) {
+                            const otherSubcategories = category.querySelector('.subcategories');
+                            const otherToggle = category.querySelector('.dropdown-toggle');
+                            if (otherSubcategories && otherToggle) {
+                                otherSubcategories.classList.add('collapsed');
+                                otherToggle.classList.add('collapsed');
+                            }
+                        }
+                    });
+                    
+                    // Toggle current subcategories with animation
+                    const isCollapsed = subcategories.classList.contains('collapsed');
+                    
+                    if (isCollapsed) {
+                        // Opening
+                        subcategories.style.display = 'block';
+                        subcategories.classList.remove('collapsed');
+                        toggleButton.classList.remove('collapsed');
+                        
+                        // Trigger animation
+                        requestAnimationFrame(() => {
+                            subcategories.style.maxHeight = subcategories.scrollHeight + 'px';
+                            subcategories.style.opacity = '1';
+                        });
+                    } else {
+                        // Closing
+                        subcategories.style.maxHeight = '0';
+                        subcategories.style.opacity = '0';
+                        toggleButton.classList.add('collapsed');
+                        
+                        // Add collapsed class after animation
+                        setTimeout(() => {
+                            subcategories.classList.add('collapsed');
+                            subcategories.style.display = 'none';
+                        }, 300); // Match this to your CSS transition duration
+                    }
+                };
+                
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Theme toggle functionality is now handled by theme.js
+                    // The script handles both localStorage and cookies for persistence
+
+                    // Custom Alert Function
+                    window.showAlert = function(message, title = 'Notification', type = 'info') {
+                        const alertModal = document.getElementById('customAlert');
+                        const alertTitle = document.getElementById('customAlertTitle');
+                        const alertMessage = document.getElementById('customAlertMessage');
+                        
+                        // Set the content
+                        alertTitle.textContent = title;
+                        alertMessage.innerHTML = message;
+                        
+                        // Set the style based on type (success, error, warning, info)
+                        const modalHeader = alertModal.querySelector('.modal-header');
+                        const modalFooter = alertModal.querySelector('.modal-footer');
+                        
+                        // Reset footer to default state (in case it was customized)
+                        modalFooter.innerHTML = '<button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>';
+                        const okButton = modalFooter.querySelector('.btn');
+                        
+                        // Reset classes
+                        modalHeader.className = 'modal-header';
+                        okButton.className = 'btn';
+                        
+                        // Add appropriate styling based on type
+                        switch(type) {
+                            case 'success':
+                                modalHeader.classList.add('bg-success', 'text-white');
+                                okButton.classList.add('btn-success');
+                                break;
+                            case 'error':
+                            case 'danger':
+                                modalHeader.classList.add('bg-danger', 'text-white');
+                                okButton.classList.add('btn-danger');
+                                break;
+                            case 'warning':
+                                modalHeader.classList.add('bg-warning');
+                                okButton.classList.add('btn-warning');
+                                break;
+                            default:
+                                modalHeader.classList.add('bg-info', 'text-white');
+                                okButton.classList.add('btn-info');
+                                break;
+                        }
+                        
+                        // Add animation class
+                        alertModal.classList.add('fade');
+                        
+                        // Show the modal with animation
+                        const bsModal = new bootstrap.Modal(alertModal);
+                        bsModal.show();
+                        
+                        // Add show class after a short delay for animation
+                        setTimeout(() => {
+                            alertModal.classList.add('show');
+                        }, 50);
+                        
+                        // Add event listener to reset animation when modal is closed
+                        alertModal.addEventListener('hidden.bs.modal', function() {
+                            alertModal.classList.remove('show');
+                        }, { once: true });
+                        
+                        return bsModal; // Return the modal instance for further manipulation if needed
+                    };
+                    
+                    // Menu toggle functionality
+                    const menuToggle = document.querySelector('.menu-toggle');
+                    const menuBackdrop = document.querySelector('.menu-backdrop');
+                    const menuOverlay = document.querySelector('.menu-overlay');
+                    const menuClose = document.querySelector('.menu-close');
+
+                    if (menuToggle) {
+                        menuToggle.addEventListener('click', () => {
+                            menuBackdrop.classList.add('active');
+                            menuOverlay.classList.add('active');
+                            document.body.classList.add('menu-open');
+                            if (menuClose) menuClose.classList.add('active');
+                        });
+                    }
+
+                    if (menuBackdrop) {
+                        menuBackdrop.addEventListener('click', () => {
+                            menuBackdrop.classList.remove('active');
+                            menuOverlay.classList.remove('active');
+                            document.body.classList.remove('menu-open');
+                            if (menuClose) menuClose.classList.remove('active');
+                        });
+                    }
+
+                    if (menuClose) {
+                        menuClose.addEventListener('click', () => {
+                            menuBackdrop.classList.remove('active');
+                            menuOverlay.classList.remove('active');
+                            document.body.classList.remove('menu-open');
+                            menuClose.classList.remove('active');
+                        });
+                    }
+                    
+                    // Search functionality
+                    const searchForm = document.getElementById('searchForm');
+                    const searchToggle = document.querySelector('.search-toggle');
+                    const searchOverlay = document.querySelector('.search-overlay');
+                    const searchClose = document.querySelector('.search-close');
+                    
+                    if (searchToggle && searchOverlay) {
+                        const searchInput = document.querySelector('.search-input');
+                        const searchResults = document.querySelector('.search-results');
+                        let searchTimeout;
+                        
+                        searchToggle.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            searchOverlay.classList.add('active');
+                            setTimeout(() => searchInput.focus(), 100);
+                        });
+                        
+                        // Improved search close functionality
+                        if (searchClose) {
+                            searchClose.addEventListener('click', () => {
+                                closeSearch();
+                            });
+                        }
+                        
+                        // Close search on backdrop click
+                        searchOverlay.addEventListener('click', (e) => {
+                            // Only close if clicking on the backdrop, not the search content
+                            if (e.target === searchOverlay) {
+                                closeSearch();
+                            }
+                        });
+                        
+                        // Close search on escape key
+                        document.addEventListener('keydown', (e) => {
+                            if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
+                                closeSearch();
+                            }
+                        });
+                        
+                        function closeSearch() {
+                            searchOverlay.classList.remove('active');
+                            searchInput.value = '';
+                            searchResults.innerHTML = '';
+                            setTimeout(() => {
+                                searchInput.blur();
+                            }, 100);
+                        }
+                        
+                        // Handle form submission on enter and button click
+                        if (searchForm) {
+                            searchForm.addEventListener('submit', (e) => {
+                                e.preventDefault();
+                                const query = searchInput.value.trim();
+                                if (query) {
+                                    searchForm.submit();
+                                }
+                            });
+                            
+                            // Add click handler for search button
+                            const searchButton = document.querySelector('.search-button');
+                            if (searchButton) {
+                                searchButton.addEventListener('click', (e) => {
+                                    e.preventDefault();
+                                    const query = searchInput.value.trim();
+                                    if (query) {
+                                        searchForm.submit();
+                                    }
+                                });
+                            }
+                            
+                            // Live search functionality
+                            if (searchInput) {
+                                searchInput.addEventListener('input', (e) => {
+                                    clearTimeout(searchTimeout);
+                                    const query = e.target.value.trim();
+                                    
+                                    if (query.length < 2) {
+                                        searchResults.innerHTML = '';
+                                        return;
+                                    }
+                                    
+                                    searchTimeout = setTimeout(() => {
+                                        fetch(`/api/search?q=${encodeURIComponent(query)}`)
+                                            .then(response => response.json())
+                                            .then(data => {
+                                                let html = '';
+                                                
+                                                // Add suggestions if there are no results
+                                                if (data.results && data.results.length === 0 && data.suggestions && data.suggestions.length > 0) {
+                                                    html += '<div class="search-suggestions">';
+                                                    html += '<div class="search-suggestion">Did you mean:</div>';
+                                                    data.suggestions.forEach(suggestion => {
+                                                        html += `<div class="search-suggestion">
+                                                            <a href="/products?q=${encodeURIComponent(suggestion.name)}">
+                                                                ${suggestion.name}
+                                                            </a>
+                                                        </div>`;
+                                                    });
+                                                    html += '</div>';
+                                                }
+                                                
+                                                // Add results with links to product pages
+                                                if (data.results && data.results.length) {
+                                                    html += data.results.map(product => `
+                                                        <a href="/products/${product.id}" class="search-result-item">
+                                                            <img src="${product.image}" alt="${product.name}" class="search-result-image">
+                                                            <div class="search-result-info">
+                                                                <div class="search-result-name">${product.name}</div>
+                                                                <div class="search-result-category">${product.category || 'No Category'}</div>
+                                                            </div>
+                                                            <div class="search-result-price">$${parseFloat(product.price).toFixed(2)}</div>
+                                                        </a>
+                                                    `).join('');
+                                                } else if (!data.suggestions || data.suggestions.length === 0) {
+                                                    html = '<div class="p-3">No products found</div>';
+                                                }
+                                                
+                                                searchResults.innerHTML = html;
+                                            })
+                                            .catch(error => {
+                                                console.error('Search error:', error);
+                                                searchResults.innerHTML = '<div class="p-3">Error performing search</div>';
+                                            });
+                                    }, 300);
+                                });
+                            }
+                        }
+                    }
+                });
+            </script>
+        {% endblock %}
     </body>
 </html>

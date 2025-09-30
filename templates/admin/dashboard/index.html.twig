@@ -1,0 +1,594 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .dashboard-card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dashboard-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    
+    .dashboard-card-title {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #495057;
+        margin: 0;
+    }
+    
+    .dashboard-card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.2rem;
+    }
+    
+    .dashboard-card-value {
+        font-size: 2rem;
+        font-weight: 600;
+        margin: 10px 0;
+    }
+    
+    .dashboard-card-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+    
+    .bg-primary-light {
+        background-color: rgba(13, 110, 253, 0.1);
+        color: #0d6efd;
+    }
+    
+    .bg-success-light {
+        background-color: rgba(25, 135, 84, 0.1);
+        color: #198754;
+    }
+    
+    .bg-warning-light {
+        background-color: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+    }
+    
+    .bg-danger-light {
+        background-color: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+    }
+    
+    .dashboard-welcome {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding: 30px;
+        margin-bottom: 30px;
+    }
+    
+    .dashboard-welcome h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #212529;
+    }
+    
+    .dashboard-welcome p {
+        color: #6c757d;
+        margin-bottom: 0;
+    }
+    
+    .dashboard-section-title {
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 20px;
+        color: #343a40;
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+    
+    .recent-orders-table th,
+    .recent-orders-table td {
+        padding: 12px 15px;
+        vertical-align: middle;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .status-pending {
+        background-color: rgba(255, 193, 7, 0.1);
+        color: #ffc107;
+    }
+    
+    .status-completed {
+        background-color: rgba(25, 135, 84, 0.1);
+        color: #198754;
+    }
+    
+    .status-cancelled {
+        background-color: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+    }
+    
+    .product-rank {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-right: 10px;
+    }
+    
+    .rank-1 {
+        background-color: #ffd700;
+        color: #212529;
+    }
+    
+    .rank-2 {
+        background-color: #c0c0c0;
+        color: #212529;
+    }
+    
+    .rank-3 {
+        background-color: #cd7f32;
+        color: #fff;
+    }
+    
+    .rank-other {
+        background-color: #e9ecef;
+        color: #495057;
+    }
+    
+    .product-sales-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+    }
+    
+    .product-sales-item:hover {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+    
+    .product-sales-info {
+        flex-grow: 1;
+    }
+    
+    .product-name {
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+    
+    .product-sales-data {
+        display: flex;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+    
+    .product-sales-data span {
+        margin-right: 15px;
+    }
+    
+    /* Dark mode styles */
+    body.dark-mode .dashboard-card,
+    body.dark-mode .dashboard-welcome {
+        background-color: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    body.dark-mode .dashboard-card-title,
+    body.dark-mode .dashboard-welcome h1 {
+        color: #e2e8f0;
+    }
+    
+    body.dark-mode .dashboard-card-label,
+    body.dark-mode .dashboard-welcome p {
+        color: #a0aec0;
+    }
+    
+    body.dark-mode .product-sales-item:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+    <div class="dashboard-welcome">
+        <h1>Welcome to MIZA Admin Dashboard</h1>
+        <p>Here's an overview of your website's performance and statistics.</p>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h3 class="dashboard-card-title">Products</h3>
+                    <div class="dashboard-card-icon bg-primary-light">
+                        <i class="fas fa-box"></i>
+                    </div>
+                </div>
+                <div class="dashboard-card-value">{{ products_count }}</div>
+                <div class="dashboard-card-label">Total products</div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h3 class="dashboard-card-title">Orders</h3>
+                    <div class="dashboard-card-icon bg-success-light">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                </div>
+                <div class="dashboard-card-value">{{ orders_count }}</div>
+                <div class="dashboard-card-label">Total orders</div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h3 class="dashboard-card-title">Users</h3>
+                    <div class="dashboard-card-icon bg-warning-light">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="dashboard-card-value">{{ users_count }}</div>
+                <div class="dashboard-card-label">Registered users</div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h3 class="dashboard-card-title">Messages</h3>
+                    <div class="dashboard-card-icon bg-danger-light">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </div>
+                <div class="dashboard-card-value">{{ total_messages }}</div>
+                <div class="dashboard-card-label">
+                    Contact messages
+                    {% if unread_count > 0 %}
+                        <span class="badge bg-danger ms-1">{{ unread_count }} new</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <!-- Monthly Sales Chart -->
+        <div class="col-lg-8">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h3 class="dashboard-card-title">Monthly Sales & Orders</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Products Chart -->
+        <div class="col-lg-4">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h3 class="dashboard-card-title">Top Selling Products</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="productsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <!-- Recent Orders -->
+        <div class="col-lg-8">
+            <div class="dashboard-card">
+                <h3 class="dashboard-section-title">Recent Orders</h3>
+                <div class="table-responsive">
+                    <table class="table recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if recent_orders is defined and recent_orders|length > 0 %}
+                                {% for order in recent_orders %}
+                                    <tr>
+                                        <td>{{ order.orderNumber }}</td>
+                                        <td>{{ order.user ? order.user.email : 'Guest' }}</td>
+                                        <td>{{ order.createdAt|date('d M Y') }}</td>
+                                        <td>€{{ order.totalAmount }}</td>
+                                        <td>
+                                            <span class="status-badge status-{{ order.status|lower }}">
+                                                {{ order.status|capitalize }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center">No recent orders</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Most Sold Products -->
+        <div class="col-lg-4">
+            <div class="dashboard-card">
+                <h3 class="dashboard-section-title">Best Sellers</h3>
+                <div class="product-sales-list">
+                    {% if most_sold_products is defined and most_sold_products|length > 0 %}
+                        {% for product in most_sold_products %}
+                            <div class="product-sales-item">
+                                <div class="product-rank rank-{{ loop.index <= 3 ? loop.index : 'other' }}">
+                                    {{ loop.index }}
+                                </div>
+                                <div class="product-sales-info">
+                                    <div class="product-name">{{ product.name }}</div>
+                                    <div class="product-sales-data">
+                                        <span><i class="fas fa-box me-1"></i> {{ product.quantity }} sold</span>
+                                        <span><i class="fas fa-euro-sign me-1"></i> {{ product.revenue|number_format(2, '.', ',') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <p class="text-muted">No sales data available</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="dashboard-card">
+                <h3 class="dashboard-section-title">Quick Actions</h3>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <a href="{{ path('admin_product_index') }}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-box me-2"></i> Manage Products
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <a href="{{ path('admin_category_index') }}" class="btn btn-outline-success w-100">
+                            <i class="fas fa-tag me-2"></i> Manage Categories
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <a href="{{ path('app_admin_contact_message_index') }}" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-envelope me-2"></i> View Messages
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <a href="{{ path('admin_home_editor') }}" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-edit me-2"></i> Edit Home Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if we have monthly sales data
+            {% if monthly_sales is defined and monthly_sales.labels is defined %}
+                // Sales & Orders Chart
+                const salesChartCtx = document.getElementById('salesChart').getContext('2d');
+                const salesChart = new Chart(salesChartCtx, {
+                    type: 'line',
+                    data: {
+                        labels: {{ monthly_sales.labels|json_encode|raw }},
+                        datasets: [{
+                            label: 'Revenue (€)',
+                            data: {{ monthly_sales.revenue|json_encode|raw }},
+                            borderColor: '#0d6efd',
+                            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3,
+                            yAxisID: 'y',
+                        }, {
+                            label: 'Orders',
+                            data: {{ monthly_sales.orders|json_encode|raw }},
+                            borderColor: '#198754',
+                            backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: true,
+                            tension: 0.3,
+                            yAxisID: 'y1',
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false,
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.datasetIndex === 0) {
+                                            label += '€' + context.raw.toFixed(2);
+                                        } else {
+                                            label += context.raw;
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: 'Revenue (€)'
+                                }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: 'Orders'
+                                },
+                                grid: {
+                                    drawOnChartArea: false,
+                                }
+                            }
+                        }
+                    }
+                });
+            {% endif %}
+            
+            // Top Products Chart
+            {% if most_sold_products is defined and most_sold_products|length > 0 %}
+                const productNames = [];
+                const productQuantities = [];
+                
+                {% for product in most_sold_products %}
+                    productNames.push("{{ product.name }}");
+                    productQuantities.push({{ product.quantity }});
+                {% endfor %}
+                
+                const productsChartCtx = document.getElementById('productsChart').getContext('2d');
+                const productsChart = new Chart(productsChartCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: productNames,
+                        datasets: [{
+                            data: productQuantities,
+                            backgroundColor: [
+                                '#0d6efd',
+                                '#198754',
+                                '#ffc107',
+                                '#dc3545',
+                                '#6c757d'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 15,
+                                    padding: 15
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.label || '';
+                                        const value = context.raw || 0;
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const percentage = Math.round((value / total) * 100);
+                                        return `${label}: ${value} (${percentage}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            {% endif %}
+            
+            // Adjust charts on theme change
+            const updateChartsTheme = function() {
+                const isDarkMode = document.body.classList.contains('dark-mode');
+                const textColor = isDarkMode ? '#e2e8f0' : '#495057';
+                
+                if (typeof salesChart !== 'undefined') {
+                    salesChart.options.scales.y.ticks.color = textColor;
+                    salesChart.options.scales.y1.ticks.color = textColor;
+                    salesChart.options.scales.x.ticks.color = textColor;
+                    salesChart.options.plugins.legend.labels.color = textColor;
+                    salesChart.update();
+                }
+                
+                if (typeof productsChart !== 'undefined') {
+                    productsChart.options.plugins.legend.labels.color = textColor;
+                    productsChart.update();
+                }
+            };
+            
+            // Check for theme changes
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.attributeName === 'class') {
+                        updateChartsTheme();
+                    }
+                });
+            });
+            
+            observer.observe(document.body, { attributes: true });
+            
+            // Initial theme setup
+            updateChartsTheme();
+        });
+    </script>
+{% endblock %} 
